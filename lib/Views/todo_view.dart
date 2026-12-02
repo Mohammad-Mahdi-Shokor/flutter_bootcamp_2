@@ -57,7 +57,7 @@ class TodoScreen extends ConsumerWidget {
                   SizedBox(width: 50),
                   IconButton(
                     onPressed: () {
-                      ref.watch(taskProvider).changeStatus(index);
+                      ref.read(taskProvider).changeStatus(index);
                     },
                     icon: Icon(
                       tasks[index].status
@@ -156,6 +156,7 @@ class TodoScreen extends ConsumerWidget {
     );
   }
 }
+
 // class TodoScreen extends StatefulWidget {
 //   const TodoScreen({super.key});
 

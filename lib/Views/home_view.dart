@@ -35,6 +35,11 @@ class homeScreen extends StatelessWidget {
               },
               child: Text("Go to To-DO List", style: TextStyle(fontSize: 30)),
             ),
+
+            ElevatedButton(
+              onPressed: () {},
+              child: Text("Go to Counter Page", style: TextStyle(fontSize: 30)),
+            ),
           ],
         ),
       ),

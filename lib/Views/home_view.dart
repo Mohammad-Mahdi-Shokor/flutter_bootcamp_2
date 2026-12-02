@@ -37,7 +37,9 @@ class homeScreen extends StatelessWidget {
             ),
 
             ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.pushNamed(context, "/counter");
+              },
               child: Text("Go to Counter Page", style: TextStyle(fontSize: 30)),
             ),
           ],

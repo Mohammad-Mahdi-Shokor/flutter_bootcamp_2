@@ -1,0 +1,970 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Flutter Session 10: Navigation and ListView</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap"><style>
+*{box-sizing:border-box}
+:root{--ink:#1c2127;--mut:#5f6b7a;--rule:#d9dee5;--acc:#1f4fd8;--task:#d9731a;--ctl:#6d4ae0;--prov:#15803d;--scr:#1f4fd8;--amb:#f5a623}
+body{margin:0;color:var(--ink);font:15.8px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Liberation Sans",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font-size:49.6px;line-height:1.05;letter-spacing:-.025em;font-weight:700;margin:0 0 9.6px}
+h2{font-size:27.2px;line-height:1.15;letter-spacing:-.015em;font-weight:650;margin:0 0 12.8px;border-top:1.9px solid var(--ink);padding-top:14.4px;break-after:avoid}
+h3{font-size:17px;font-weight:650;margin:20.8px 0 6.4px;break-after:avoid}
+p{margin:0 0 11.2px}
+a{color:var(--acc);text-decoration:none}
+code,pre{font-family:"JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+:not(pre):not(.x):not(.fn)>code,td code,li code,p code{font-size:.86em;background:#eef0f4;border-radius:4.8px;padding:0.8px 4.8px}
+.kick{font-size:14.4px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:0 0 9.6px}
+.meta{color:var(--mut);margin:0 0 22.4px}
+.lead{font-size:17.9px;line-height:1.55;margin:0 0 25.6px;max-width:155mm}
+.sec{margin-top:41.6px}
+.sec.first{margin-top:0}
+.pb{break-before:page}
+.sn{font:600 14.4px "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;color:var(--acc);display:block;margin-bottom:3.2px;letter-spacing:.02em}
+.sn.task{color:var(--task)}.sn.ctl{color:var(--ctl)}.sn.prov{color:var(--prov)}.sn.scr{color:var(--scr)}
+h2.task{border-top-color:var(--task)}h2.ctl{border-top-color:var(--ctl)}h2.prov{border-top-color:var(--prov)}h2.scr{border-top-color:var(--scr)}
+table{border-collapse:collapse;width:100%;font-size:14.7px;margin:9.6px 0 16px;break-inside:avoid}
+th{text-align:left;font-weight:600;font-size:12.8px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);padding:6.4px 12.8px 6.4px 0;border-bottom:1.9px solid var(--ink)}
+td{padding:8px 12.8px 8px 0;border-bottom:1.1px solid var(--rule);vertical-align:top}
+td:first-child{color:var(--mut);width:30%}
+.note{background:#f4f5f8;border-left:4px solid var(--ink);padding:11.2px 19.2px;margin:12.8px 0 16px;break-inside:avoid}
+.note b.l{display:block;font-size:12.8px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3.2px}
+.note p:last-child{margin:0}
+/* ---------- VS Code look ---------- */
+figure.code{margin:12.8px 0 6.4px;background:#1f1f1f;border:1px solid #2b2b2b;border-radius:8px;overflow:hidden;break-inside:avoid}
+.vtb{display:flex;background:#181818;border-bottom:1px solid #2b2b2b}
+.vt{display:flex;align-items:center;gap:8px;padding:8px 17.6px 8px 14.4px;background:#1f1f1f;border-top:2.1px solid #0078d4;border-right:1px solid #2b2b2b;font:400 12.5px Inter,"Segoe UI",sans-serif;color:#fff}
+.vt .ic{width:12.8px;height:12.8px;flex:none}
+.vt .fn{color:#fff}
+.vt .ex{color:#7f7f7f;margin-left:1.6px}
+.vt .stl{margin-left:6.4px;font-weight:600;font-size:11.2px}
+.vt.u .fn,.vt.u .stl,.vt.r .fn,.vt.r .stl{color:#73c991}
+.vt.m .fn,.vt.m .stl{color:#e2c08d}
+.crumb{background:#1f1f1f;color:#9d9d9d;font:400 11.2px Inter,"Segoe UI",sans-serif;padding:6.4px 16px 1.6px}
+.crumb i{font-style:normal;opacity:.7;margin:0 4.8px}
+.cb{padding:6.4px 0 9.6px}
+.ln,.gap{display:grid;grid-template-columns:43.2px 8px 1fr 35.2px;align-items:start;font:12.5px/1.62 "JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#cccccc}
+.ln .n,.gap .n{text-align:right;padding-right:9.6px;color:#6e7681;user-select:none}
+.ln .g{align-self:stretch;width:3.8px;margin-left:0.8px}
+.ln.add .g{background:#2ea043}.ln.mod .g{background:#0078d4}
+.ln.add{background:rgba(46,160,67,.10)}.ln.mod{background:rgba(0,120,212,.13)}
+.ln.hl{background:#2a2d2e}.ln.hl .n{color:#fff}
+.ln .x{white-space:pre-wrap;overflow-wrap:anywhere;padding:0 6.4px 0 9.6px}
+.gap .x{color:#6e7681;padding-left:9.6px}
+.ln .bd{align-self:center;justify-self:center;width:17.6px;height:17.6px;border-radius:50%;background:var(--amb);color:#1b1f2a;font:700 11.2px/17.6px Inter,sans-serif;text-align:center}
+.c{color:#6a9955}.s{color:#ce9178}.nm{color:#b5cea8}.t{color:#4ec9b0}.k{color:#569cd6}.kc{color:#c586c0}.f{color:#dcdcaa}.v{color:#9cdcfe}.o{color:#d4d4d4}.dec{color:#4ec9b0}
+.tg{font-weight:700;padding:0 3.2px;border-radius:3.2px}
+.tgNEW{color:#7ee787;background:rgba(46,160,67,.25)}
+.tgCHANGED{color:#79c0ff;background:rgba(0,120,212,.32)}
+.tgRENAMED{color:#e2c08d;background:rgba(226,192,141,.2)}
+/* explorer + outline */
+figure.vsx{margin:0 0 6.4px;background:#181818;border:1px solid #2b2b2b;border-radius:8px;overflow:hidden;font:400 12.5px/1 Inter,"Segoe UI",sans-serif;color:#cccccc;break-inside:avoid}
+.vsx .eh{padding:9.6px 16px 8px;font-size:10.6px;letter-spacing:.07em;color:#bbbbbb}
+.er{display:flex;align-items:center;height:21.8px;padding-right:14.4px;white-space:nowrap}
+.er.root{font-weight:700;font-size:11.2px;letter-spacing:.03em;background:#1f1f1f;border-top:1px solid #2b2b2b;border-bottom:1px solid #2b2b2b;margin-bottom:3.2px;padding-left:4.8px}
+.er .ch{width:14.4px;height:14.4px;flex:none;margin-right:1.6px;color:#c5c5c5}
+.er .open .ch,.er.open .ch{transform:rotate(90deg)}
+.er .ig{width:14.4px;height:21.8px;flex:none;border-left:1px solid #404040;margin-left:4.8px;margin-right:-4.8px}
+.er .chsp{width:16px;flex:none}
+.er .ic{width:12.8px;height:12.8px;flex:none;margin-right:8px}
+.er .nm{flex:1;overflow:hidden}
+.er .was{color:#7f7f7f;font-size:10.4px;margin-left:9.6px}
+.er .st{font-weight:600;font-size:11.2px;margin-left:12.8px;width:11.2px;text-align:right}
+.er.u .nm,.er.u .st,.er.r .nm,.er.r .st{color:#73c991}
+.er.m .nm,.er.m .st{color:#e2c08d}
+.er.dim .nm{color:#8b8b8b}
+.ocards{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #2b2b2b}
+.oc{padding:9.6px 12.8px 11.2px;border-right:1px solid #2b2b2b;border-bottom:1px solid #2b2b2b;min-width:0}
+.oc:nth-child(4n){border-right:0}
+.oc:nth-last-child(-n+4){border-bottom:0}
+.oc .oh{font-weight:600;font-size:11.5px;margin-bottom:6.4px}
+.oc .oh.u{color:#73c991}.oc .oh.m{color:#e2c08d}.oc .oh.r{color:#73c991}
+.or{display:flex;align-items:center;gap:6.4px;height:17px;font-size:11.2px;white-space:nowrap;overflow:hidden}
+.gl{display:block;width:9.6px;height:9.6px;flex:none;border-radius:1.6px}
+.gl.cls{border:1.8px solid #ee9d28}
+.gl.mth{background:#b180d7;transform:rotate(45deg) scale(.85)}
+.gl.fld{background:#75beff}
+.gl.fn2{background:#b180d7;border-radius:50%}
+.legend{display:flex;flex-wrap:wrap;gap:6.4px 22.4px;align-items:center;font-size:13.1px;color:var(--mut);margin:11.2px 0 6.4px}
+.legend span{display:inline-flex;align-items:center;gap:6.4px}
+.legend b{display:inline-block;width:17.6px;text-align:center;font:600 12.2px Inter,sans-serif}
+.legend .u b{color:#1a7f37}.legend .m b{color:#9a6700}.legend .r b{color:#1a7f37}
+.legend i{display:inline-block;width:4.2px;height:14.4px;border-radius:1.6px}
+.layers{list-style:none;margin:3.2px 0 0;padding:0}
+.layers li{border-left:4.8px solid var(--rule);padding:3.2px 0 3.2px 14.4px;margin:0 0 12.8px;font-size:14.1px;line-height:1.45;break-inside:avoid}
+.layers li b{display:block;font-size:15px}
+.layers li code{font-size:.9em}
+.notes{list-style:none;margin:9.6px 0 16px;padding:0}
+.notes li{display:flex;gap:12.8px;margin:0 0 8px;break-inside:avoid}
+.notes b{flex:none;width:19.2px;height:19.2px;border-radius:50%;background:var(--amb);color:#1b1f2a;font:700 11.8px/19.2px Inter,sans-serif;text-align:center;margin-top:3.2px}
+.notes span{flex:1}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22.4px}
+.cols>*{min-width:0}
+.cap{font-size:13.8px;color:var(--mut);margin:0 0 12.8px}
+/* contents */
+.toc{list-style:none;margin:0;padding:0}
+.toc li{display:flex;align-items:baseline;gap:11.2px;padding:7.2px 0;border-bottom:1.1px solid var(--rule)}
+.toc .no{width:25.6px;font:600 13.6px "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;color:var(--mut)}
+.toc a{color:var(--ink)}
+.toc .dots{flex:1}
+.toc .pg{color:var(--mut)}
+/* figures */
+.fig{margin:16px 0 12.8px;border:1.3px solid var(--rule);border-radius:9.6px;padding:16px;break-inside:avoid}
+.fig svg{display:block;width:100%;height:auto}
+.fig .cap{margin:11.2px 0 0}
+.flow{display:flex;gap:0;margin:6.4px 0 3.2px;position:relative}
+.step{flex:1;padding:0 9.6px;position:relative;font-size:13.4px;line-height:1.4}
+.step:before{content:"";position:absolute;top:12.8px;left:0;right:0;height:2.2px;background:var(--rule)}
+.step:first-child:before{left:19.2px}.step:last-child:before{right:calc(100% - 19.2px)}
+.step .c1{position:relative;width:27.2px;height:27.2px;border-radius:50%;color:#fff;font:700 12.8px/27.2px Inter,sans-serif;text-align:center;margin-bottom:8px}
+.step b{display:block;font-size:13.8px;margin-bottom:1.6px}
+.step code{display:block;font-size:11.2px;margin-top:4.8px;background:none!important;padding:0!important;white-space:nowrap;color:var(--mut)}
+.steps{margin:9.6px 0 16px;padding-left:0;list-style:none;counter-reset:s}
+.steps li{display:flex;gap:14.4px;margin:0 0 9.6px;counter-increment:s}
+.steps li:before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1.9px solid var(--ink);font:600 12.8px/20.8px Inter,sans-serif;text-align:center;margin-top:2.4px}
+.q{margin:0 0 14.4px;break-inside:avoid}
+.q ol{list-style:lower-alpha;margin:4.8px 0 0;padding-left:25.6px}
+.q li{margin:1.6px 0}
+.ans li{margin-bottom:6.4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:25.6px}
+.two>*{min-width:0}
+.rd td:first-child{width:22%}
+
+.sn{break-after:avoid}
+.toc{display:grid;grid-template-columns:1fr 1fr;column-gap:35.2px}
+.toc li{padding:5.6px 0}
+.notes li{margin-bottom:6.4px}
+
+.btn{display:inline-block;background:#1c2127;color:#fff!important;font:600 14px Inter,system-ui,sans-serif;padding:10px 18px;border-radius:8px;margin:0 0 26px}
+#ide{display:block;min-height:560px;scroll-margin-top:56px}
+.fh{display:flex;align-items:center;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
+.fh code{font-size:12.5px;background:#eef0f4;border-radius:6px;padding:3px 9px}
+button.rf{font:600 12px/1 Inter,system-ui,sans-serif;border:1px solid #c9d6fb;background:#eef3ff;color:#1f4fd8;border-radius:6px;padding:5px 9px;cursor:pointer;white-space:nowrap;flex:none}
+button.rf:hover{background:#1f4fd8;color:#fff;border-color:#1f4fd8}
+button.rf.open{background:#1c2127;color:#fff;border-color:#1c2127}
+button.rf.open:hover{background:#1f4fd8;border-color:#1f4fd8}
+ol.rl{list-style:none;margin:6px 0 18px;padding:0}
+ol.rl li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--rule)}
+ol.rl li:first-child{border-top:0}
+ol.rl li button.rf{min-width:96px;text-align:center;margin-top:2px}
+ol.rl li span{flex:1;min-width:0}
+@media(max-width:700px){ol.rl li{flex-direction:column;gap:6px}ol.rl li button.rf{min-width:0}}
+.pdemo{margin:18px 0 10px;border:1px solid var(--rule);border-radius:14px;background:linear-gradient(180deg,#f6f7fa,#eef0f4);padding:20px 18px 18px}
+.pd-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.pd-bar b{font-size:15px}
+.pd-bar .sp{flex:1}
+.pd-bar button,.pd-reset{font:600 12px/1 Inter,system-ui,sans-serif;border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:7px;padding:7px 11px;cursor:pointer}
+.pd-bar button:hover,.pd-reset:hover{border-color:var(--ink)}
+.pd-bar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pd-grid.one{grid-template-columns:1fr}
+.pd-grid.one .pd-col[hidden]{display:none}
+.pd-col{display:flex;flex-direction:column;align-items:center;min-width:0}
+.pd-lab{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pd-lab i{width:9px;height:9px;border-radius:50%}
+.pd-col[data-app=before] .pd-lab{color:#a85710}.pd-col[data-app=before] .pd-lab i{background:#d9731a}
+.pd-col[data-app=after] .pd-lab{color:#5a38c9}.pd-col[data-app=after] .pd-lab i{background:#6d4ae0}
+.pd-reset{margin-top:10px;font-weight:500;color:var(--mut)}
+
+/* ---- phone ---- */
+.phone{width:288px;height:600px;border-radius:44px;background:#111;padding:10px;box-shadow:0 1px 0 #444 inset,0 18px 40px rgba(20,25,35,.28);position:relative;flex:none}
+.phone:before{content:"";position:absolute;right:-3px;top:120px;width:3px;height:56px;border-radius:0 3px 3px 0;background:#2a2a2a}
+.scr{width:268px;height:580px;border-radius:35px;overflow:hidden;position:relative;background:#fef7ff}
+.vp{width:360px;height:779px;transform:scale(.7444);transform-origin:0 0;position:absolute;left:0;top:0;font-family:Roboto,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#1d1b20;-webkit-font-smoothing:antialiased}
+.sb{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-size:15px;font-weight:500;position:relative;z-index:3}
+.sb .cam{position:absolute;left:50%;top:9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#111}
+.sb .ri{display:flex;gap:6px;align-items:center}
+.pg{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;background:#fef7ff}
+.pg.in{animation:pgin .28s cubic-bezier(.2,.8,.2,1)}
+.pg.back{animation:pgback .22s ease-out}
+@keyframes pgin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes pgback{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+.ab{flex:none;height:64px;display:flex;align-items:center;gap:4px;padding:0 4px 0 16px;font-size:22px;color:#1d1b20;background:#ffeb3b}
+.pg .sbpad{height:34px;flex:none;background:#ffeb3b}
+.ab .bk{width:48px;height:48px;margin-left:-12px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:0;background:none}
+.ab .bk:hover{background:rgba(0,0,0,.08)}
+.bd{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.bd.list{justify-content:flex-start;overflow-y:auto;scrollbar-width:none}
+.bd.list::-webkit-scrollbar{display:none}
+.nav{flex:none;height:26px;display:grid;place-items:center;background:#fef7ff}
+.nav i{width:108px;height:4px;border-radius:2px;background:#1d1b20;opacity:.85}
+.t30{font-size:30px;line-height:1.2}
+.eb{font:500 30px/1.2 Roboto,"Segoe UI",system-ui,sans-serif;color:#6750a4;background:#f7f2fa;border:0;border-radius:999px;padding:6px 24px;margin:4px 0;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15);white-space:nowrap}
+.eb:hover{background:#efe8f6}
+.eb:active{background:#e6dcf2}
+.av{width:100px;height:100px;border-radius:50%;overflow:hidden;background:#d8d2e0;flex:none}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.card{margin:10px;padding:15px 20px;width:340px;border-radius:5px;background:rgb(83,173,246);display:flex;justify-content:center;align-items:center;flex:none}
+.card .cl{display:flex;flex-direction:column;align-items:center;text-align:center}
+.card .tnm{color:#1d1b20;font-size:20px;font-weight:700;line-height:1.25}
+.card .tnt{color:#1d1b20;font-size:14px;line-height:1.4}
+.ib{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:0;background:none;cursor:pointer;margin-left:50px;flex:none;color:#49454f}
+.ib:hover{background:rgba(0,0,0,.08)}
+.ib.ad{margin:0}
+.flashc{animation:fc .6s}
+@keyframes fc{0%{box-shadow:0 0 0 0 rgba(109,74,224,.0)}30%{box-shadow:0 0 0 4px rgba(255,255,255,.9)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+/* ---- under the phone ---- */
+.pd-mem{width:100%;max-width:420px;margin-top:14px;background:#1f1f1f;color:#d4d4d4;border-radius:10px;font:12px/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;overflow:hidden}
+.pd-mem .h{display:flex;justify-content:space-between;padding:7px 12px;background:#181818;color:#9d9d9d;font:600 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pd-mem .b{padding:8px 12px;min-height:84px}
+.pd-mem .k{color:#9cdcfe}.pd-mem .t{color:#4ec9b0}.pd-mem .s{color:#ce9178}.pd-mem .y{color:#569cd6}.pd-mem .n{color:#b5cea8}.pd-mem .c{color:#6a9955}.pd-mem .r{color:#f48771}
+.pd-mem .row{border-radius:3px;transition:background .6s}
+.pd-mem .row.ch{background:#264f78;transition:none}
+.pd-log{width:100%;max-width:420px;margin-top:8px;list-style:none;padding:0;font:12px/1.45 "JetBrains Mono",ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;min-height:94px}
+.pd-log li{padding:5px 10px;border-left:3px solid var(--rule);margin:0 0 4px;background:#fff;border-radius:0 6px 6px 0;color:#3d4550;word-break:break-word}
+.pd-log li:first-child{animation:lg .35s}
+.pd-log li.bad{border-left-color:#b42318}.pd-log li.good{border-left-color:#15803d}
+.pd-log li .w{font-family:Inter,system-ui,sans-serif;color:#5f6b7a}
+@keyframes lg{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+.pd-try{margin-top:16px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.pd-try h4{margin:0 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.pd-try ol{margin:0;padding:0;list-style:none;counter-reset:t}
+.pd-try li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--rule)}
+.pd-try li:first-child{border-top:0}
+.pd-try li .bx{width:20px;height:20px;border-radius:6px;border:1.6px solid #b8c0cc;flex:none;display:grid;place-items:center;margin-top:1px;transition:all .2s}
+.pd-try li.done .bx{background:#15803d;border-color:#15803d}
+.pd-try li.done .bx:after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.pd-try li.done>span:last-child{color:var(--mut)}
+.pd-try .res{margin-top:8px;padding:10px 12px;border-radius:8px;background:#ecfdf3;color:#14532d;display:none}
+.pd-try .res.on{display:block;animation:lg .4s}
+
+button.ph{font:600 12px/1 Inter,system-ui,sans-serif;border:1px solid #d9cffb;background:#f2eefe;color:#5a38c9;border-radius:6px;padding:7px 11px;cursor:pointer;margin:4px 0 12px}
+button.ph:hover{background:#6d4ae0;color:#fff;border-color:#6d4ae0}
+
+@media(max-width:760px){
+ .pdemo{padding:14px 10px;margin-left:-6px;margin-right:-6px}
+ .pd-grid{grid-template-columns:1fr;gap:28px}
+}
+.pd-steps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.pd-steps .pl{font-size:12.5px;color:var(--mut);margin-right:4px}
+.pd-steps button{font:600 12.5px/1 Inter,system-ui,sans-serif;border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px 6px 6px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.pd-steps button b{width:20px;height:20px;border-radius:50%;background:#eef0f4;display:grid;place-items:center;font-size:11px}
+.pd-steps button[aria-pressed=true]{border-color:#6d4ae0;background:#f2eefe;color:#5a38c9}
+.pd-steps button[aria-pressed=true] b{background:#6d4ae0;color:#fff}
+.pd-sd{margin:4px 0 16px;font-size:14px;color:#3d4550;min-height:42px}
+.card.lf{justify-content:space-between}
+.card.lf .cl{align-items:flex-start;text-align:left;flex:1;min-width:0}
+.card.lf .ib{margin-left:0}
+.eb.sm{font-size:14px;padding:10px 24px;margin:6px 0}
+.errscr{position:absolute;left:0;right:0;top:0;bottom:0;background:#e00000;color:#ffeb3b;padding:60px 16px 16px;font:15px/1.45 "DejaVu Sans Mono",ui-monospace,Menlo,monospace;overflow:hidden}
+.errscr b{font-weight:700}
+.errscr code{color:#fff}
+.pd-mem .stk{display:flex;flex-direction:column;gap:4px}
+.pd-mem .pl{display:flex;justify-content:space-between;padding:4px 10px;border-radius:5px;background:#2a2d2e;color:#9d9d9d}
+.pd-mem .pl.on{background:#0e639c;color:#fff}
+.pd-code{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;font-size:13px;color:var(--mut)}
+.pd-code button{font:600 12px/1 Inter,system-ui,sans-serif;border:1px solid #c9d6fb;background:#eef3ff;color:#1f4fd8;border-radius:7px;padding:7px 11px;cursor:pointer}
+.pd-code button:hover{background:#1f4fd8;color:#fff}
+.pd-code .pd-n{margin-left:4px}
+.pd-col[data-app=hand] .pd-lab{color:#a85710}.pd-col[data-app=hand] .pd-lab i{background:#d9731a}
+.pd-col[data-app=build] .pd-lab{color:#1f4fd8}.pd-col[data-app=build] .pd-lab i{background:#1f4fd8}
+.errscr code{background:none!important;color:#fff!important;padding:0!important;border:0!important;font:inherit}
+.errscr .hint{color:#fff;opacity:.85}
+.bd.colm{justify-content:flex-start;overflow:hidden;position:relative}
+.ovf{position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(-45deg,#ffeb3b 0 7px,#000 7px 14px);display:grid;place-items:center}
+.ovf span{background:#fff;color:#900;font:700 10px/1 "DejaVu Sans Mono",ui-monospace,monospace;padding:2px 5px;letter-spacing:.02em}
+.pd-grid.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pd-grid.three .phone{zoom:.86}
+.pd-snip{width:100%;margin:12px 0 0;background:#1f1f1f;color:#d4d4d4;border-radius:8px;padding:9px 11px;font:11.5px/1.5 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto}
+.pd-st{margin:8px 0 0;font-size:13px;line-height:1.45;color:#3d4550;width:100%}
+.pd-st b.bad{color:#b42318}.pd-st b.ok{color:#15803d}
+.pd-line{display:block;margin:0 0 10px;font-size:11.5px;background:#1f1f1f!important;color:#dcdcaa!important;padding:5px 9px!important;border-radius:6px}
+.pd-col[data-m=push] .pd-lab{color:#15803d}.pd-col[data-m=push] .pd-lab i{background:#15803d}
+.pd-col[data-m=replace] .pd-lab{color:#b42318}.pd-col[data-m=replace] .pd-lab i{background:#b42318}
+.pd-col[data-v=col] .pd-lab{color:#b42318}.pd-col[data-v=col] .pd-lab i{background:#b42318}
+.pd-col[data-v=lv] .pd-lab{color:#a85710}.pd-col[data-v=lv] .pd-lab i{background:#d9731a}
+.pd-col[data-v=lb] .pd-lab{color:#1f4fd8}.pd-col[data-v=lb] .pd-lab i{background:#1f4fd8}
+@media(max-width:760px){.pd-grid.three{grid-template-columns:1fr}.pd-grid.three .phone{zoom:1}}
+
+.wrap{max-width:960px;margin:0 auto;padding:0 28px 90px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin:0 -28px 28px;padding:10px 28px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}
+.top b{margin-right:8px}
+.top a{color:var(--mut);padding:3px 8px;border-radius:6px}
+.top a:hover,.top a.on{background:#eef0f4;color:var(--ink)}
+.pb{break-before:auto}
+.sec{margin-top:56px;scroll-margin-top:60px}
+.sec.first{margin-top:0}
+.fn{overflow-wrap:anywhere}
+.lead{max-width:none}
+.cb{overflow-x:auto}
+.ln,.gap{grid-template-columns:44px 8px 1fr 36px}
+.ln .x{white-space:pre-wrap}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tabs button{font:600 13px Inter,system-ui,sans-serif;border:1px solid var(--rule);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pane[hidden]{display:none}
+figure.code{position:relative}
+.cp{position:absolute;top:6px;right:10px;font:600 11px Inter,system-ui,sans-serif;background:#2a3042;color:#c7cedb;border:0;border-radius:6px;padding:4px 9px;cursor:pointer;z-index:2}
+.cp:hover{background:#3a4258}
+.notes li{border-radius:8px;padding:4px 8px;margin-left:-8px;margin-right:-8px;transition:background .15s}
+.notes li.on{background:#fff4dc}
+.ln .bd{cursor:pointer;transition:transform .15s}
+.ln .bd.on{transform:scale(1.35)}
+.q li{cursor:pointer;padding:5px 10px;border-radius:8px;margin:3px 0;border:1px solid transparent}
+.q li:hover{background:#f1f3f7}
+.q li.ok{background:#e4f6ea;border-color:#7bcf9a}
+.q li.bad{background:#fdeaea;border-color:#eba3a3}
+.q .fb{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.q .fb.ok{color:#0b7a3b}.q .fb.bad{color:#b42318}
+.step{transition:opacity .2s}
+.flow.playing .step{opacity:.35}
+.flow.playing .step.on{opacity:1}
+.step.on .c1{box-shadow:0 0 0 5px rgba(31,79,216,.18)}
+.play{font:600 13px Inter,system-ui,sans-serif;border:1px solid var(--ink);background:#fff;padding:6px 14px;border-radius:8px;cursor:pointer;margin-top:10px}
+.play:hover{background:var(--ink);color:#fff}
+table{display:table}
+.toc a:hover{text-decoration:underline}
+@media(max-width:700px){
+ .wrap{padding:0 16px 60px}.top{margin:0 -16px 20px;padding:8px 16px}
+ h1{font-size:34px}.two,.cols{grid-template-columns:1fr}.toc{grid-template-columns:1fr}
+ .ln,.gap{grid-template-columns:30px 6px 1fr 26px;font-size:11.5px}
+ .ocards{grid-template-columns:1fr 1fr}.oc:nth-child(4n){border-right:.6px solid #2b2b2b}.oc:nth-child(2n){border-right:0}
+ table{font-size:13.5px}
+ .flow{flex-direction:column;gap:12px}.step:before{display:none}.step{padding:0}
+ .step code{white-space:normal}
+}
+@media print{.top,.cp,.play{display:none}}
+/* ===== theme: colours, fonts and layout of 04_State_with_Riverpod.html ===== */
+:root{
+ --bg:#F5F8FC;--fg:#14213D;--muted:#56637B;--card:#FFFFFF;--soft:#EEF3FA;--line:#D6DEEA;--line-strong:#8C9AB3;
+ --accent:#D9650B;--accent-soft:#FFF0E2;--sky:#0B66C2;--sky-soft:#E6F0FB;--good:#1D7A4C;--good-soft:#E4F4EC;--bad:#B83227;--bad-soft:#FCE9E7;
+ --code-bg:#101A30;--code-fg:#E4EBF6;
+ --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+ --font-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+ --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+ --ink:var(--fg);--mut:var(--muted);--rule:var(--line);--acc:var(--accent);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.6}
+.wrap{max-width:820px;padding:28px 16px 80px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.3rem);font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-size:clamp(1.5rem,3.6vw,2rem);font-weight:800;border:0!important;padding:0;margin:0 0 6px;letter-spacing:0}
+h3{font-size:1.12rem;font-weight:600;margin:22px 0 8px}
+p,li,td{font-family:var(--font-body)}
+a{color:var(--sky)}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--soft);padding:.08em .32em;border-radius:4px;color:inherit}
+.kick{font-family:var(--font-body);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+.meta{color:var(--muted);font-size:.95rem}
+.lead{font-size:1.15rem;color:var(--muted);line-height:1.55;max-width:none}
+.cap{font-size:.9rem;color:var(--muted)}
+
+/* sticky section bar = toc pills */
+.top{background:rgba(245,248,252,.94);border-bottom:1px solid var(--line);margin:0 -16px 28px;padding:10px 16px;font-family:var(--font-body);font-size:.85rem;gap:6px}
+.top b{font-family:var(--font-display);font-weight:800;font-size:.95rem;color:var(--fg)}
+.top a{color:var(--fg);border:1px solid var(--line);background:var(--card);padding:3px 10px;border-radius:999px;text-decoration:none}
+.top a:hover{border-color:var(--accent);background:var(--card)}
+.top a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* contents */
+.toc li{border-bottom:1px solid var(--line)}
+.toc .no{font-family:var(--font-display);font-weight:800;color:var(--accent)}
+.toc a{color:var(--fg);text-decoration:none}
+
+/* each section = lesson card */
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:40px;scroll-margin-top:64px}
+.sn,.sn.task,.sn.ctl,.sn.prov,.sn.scr{display:inline-block;font-family:var(--font-display);font-weight:800;font-size:.95rem;color:#fff;background:var(--accent);border-radius:8px;padding:2px 10px;margin:0 0 10px;letter-spacing:0}
+
+/* tables */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.92rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0 14px}
+th{background:var(--soft);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)!important;padding:9px 12px!important;font-family:var(--font-body)}
+td{border-bottom:1px solid var(--line)!important;padding:9px 12px!important;vertical-align:top}
+tr:last-child td{border-bottom:0!important}
+
+/* notes = hook */
+.note{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0}
+.note .l{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+
+/* numbered steps */
+.steps li:before{border:0;background:var(--accent);color:#fff;font-family:var(--font-body);font-weight:700;width:24px;height:24px;line-height:24px;font-size:.85rem}
+
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.q li{border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin:6px 0}
+.q li:hover{border-color:var(--line-strong);background:var(--card)}
+.q li.ok{background:var(--good-soft);border-color:var(--good)}
+.q li.bad{background:var(--bad-soft);border-color:var(--bad)}
+.q .fb{border-radius:8px;padding:8px 10px;font-size:.92rem}
+.q .fb.ok{background:var(--good-soft);color:var(--good)}.q .fb.bad{background:var(--bad-soft);color:var(--bad)}
+
+/* figures and flows */
+.fig{background:var(--soft);border:0;border-radius:12px;padding:14px}
+.play{font-family:var(--font-body);font-weight:700;border:0;background:var(--accent);color:#fff;border-radius:10px;padding:8px 16px}
+.play:hover{background:#b9540a;color:#fff}
+.legend{color:var(--muted)}
+
+/* code blocks */
+figure.code{background:var(--code-bg);border:0;border-radius:10px}
+.vtb{background:#0B1426;border-bottom:1px solid #22304D}
+.vt{background:var(--code-bg);border-top-color:var(--accent);border-right-color:#22304D}
+.crumb{background:var(--code-bg);color:#8C9BB8}
+.ln,.gap{color:var(--code-fg);font-family:var(--font-mono)}
+.ln .n,.gap .n{color:#5D6B88}
+.ln.hl{background:#1B2A48}
+.cp{background:#1B2A48;color:var(--code-fg);font-family:var(--font-body)}
+.cp:hover{background:#2A3D63}
+.k,.kc{color:#FF9EC4}.t,.dec{color:#7FD4FF}.s{color:#B9E58A}.nm{color:#FFC27A}.c{color:#8C9BB8;font-style:italic}.f{color:#FFD866}.v{color:var(--code-fg)}.o{color:var(--code-fg)}
+
+/* line buttons and demo controls */
+.fh code{background:var(--soft)}
+button.rf{font-family:var(--font-body);border-color:var(--sky);background:var(--sky-soft);color:var(--sky);border-radius:7px}
+button.rf:hover{background:var(--sky);border-color:var(--sky);color:#fff}
+button.rf.open{background:var(--fg);border-color:var(--fg);color:#fff}
+button.rf.open:hover{background:var(--accent);border-color:var(--accent)}
+ol.rl li{border-top-color:var(--line)}
+button.ph{font-family:var(--font-body);background:var(--accent);border:0;color:#fff;border-radius:10px;padding:9px 16px}
+button.ph:hover{background:#b9540a;color:#fff}
+.pdemo{background:var(--soft);border:1px solid var(--line);border-radius:12px}
+.pd-bar button,.pd-reset,.pd-steps button{font-family:var(--font-body);border-color:var(--line-strong);color:var(--fg)}
+.pd-bar button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#fff}
+.pd-steps button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.pd-steps button[aria-pressed=true] b{background:var(--accent)}
+.pd-code button{font-family:var(--font-body);border-color:var(--sky);background:var(--sky-soft);color:var(--sky)}
+.pd-code button:hover{background:var(--sky);color:#fff}
+.pd-mem,.pd-snip,.pd-line{background:var(--code-bg)!important;font-family:var(--font-mono)}
+.pd-mem .h{background:#0B1426;font-family:var(--font-body)}
+.pd-mem .k{color:#7FD4FF}.pd-mem .t{color:#7FD4FF}.pd-mem .s{color:#B9E58A}.pd-mem .y{color:#FF9EC4}.pd-mem .n{color:#FFC27A}.pd-mem .c{color:#8C9BB8}.pd-mem .r{color:#FF7B6C}
+.pd-mem .pl{background:#1B2A48;color:#8C9BB8}.pd-mem .pl.on{background:var(--sky);color:#fff}
+.pd-log li{background:var(--card);border-left-color:var(--line-strong);color:var(--fg);font-family:var(--font-mono)}
+.pd-log li.bad{border-left-color:var(--bad)}.pd-log li.good{border-left-color:var(--good)}
+.pd-log li .w{font-family:var(--font-body);color:var(--muted)}
+.pd-try{background:var(--card);border-color:var(--line)}
+.pd-try li{border-top-color:var(--line)}
+.pd-try li.done .bx{background:var(--good);border-color:var(--good)}
+.pd-try .res{background:var(--good-soft);color:var(--good)}
+.pd-st b.bad{color:var(--bad)}.pd-st b.ok{color:var(--good)}
+.pd-sd{color:var(--fg)}
+
+@media(max-width:700px){.sec{padding:16px;border-radius:12px}.top{margin:0 -16px 20px}h1{font-size:2.2rem}}
+@media(max-width:700px){table{display:block;overflow-x:auto;max-width:100%}p code,li code,td code{overflow-wrap:anywhere}}
+@media(max-width:700px){code{overflow-wrap:anywhere;word-break:break-word}}
+</style></head><body><div class="wrap"><nav class="top"><b>Navigation and ListView</b><a href="#l1">1</a><a href="#l2">2</a><a href="#l3">3</a><a href="#l4">4</a><a href="#l5">5</a><a href="#l6">6</a><a href="#l7">7</a><a href="#l8">8</a><a href="#l9">A</a></nav><p class="kick">Flutter Bootcamp · Session 10 notes</p>
+<h1>Navigation and ListView</h1>
+<p class="meta">The first version of the Todo app · Mohammad Shokor · 29 November 2026</p>
+<p class="lead">In this session we built a two-screen Todo app: a Home screen with a button, and a Todo List screen where every task is a blue card with a checkbox. On the way we covered three ideas: how the app moves between screens, how a screen remembers what changed, and how to show a list without copying code. The whole project is in a viewer that works like VS Code, and the app itself runs on the phones in section 1.</p><h3 style="margin-top:0">What we covered</h3><table><thead><tr><th>Idea</th><th>In our app</th><th>Section</th></tr></thead><tbody><tr><td>Routes and the Navigator</td><td><code>pushNamed('/toDo')</code> opens the list, the back arrow closes it</td><td>3</td></tr><tr><td>Stateless and stateful widgets</td><td><code>HomeScreen</code> never changes, <code>TodoScreen</code> does</td><td>4</td></tr><tr><td><code>setState</code></td><td>Tapping a checkbox redraws the screen</td><td>4</td></tr><tr><td>Lists of data</td><td><code>taskName</code>, <code>notes</code>, <code>isChecked</code>, matched by index</td><td>4</td></tr><tr><td><code>ListView.builder</code></td><td>One blue card per task, written once</td><td>5</td></tr></tbody></table><h3>Contents</h3><ol class="toc"><li><span class="no">1</span><a href="#l1">The app we built</a><span class="dots"></span></li><li><span class="no">2</span><a href="#l2">Where everything lives</a><span class="dots"></span></li><li><span class="no">3</span><a href="#l3">Moving between screens</a><span class="dots"></span></li><li><span class="no">4</span><a href="#l4">State and setState</a><span class="dots"></span></li><li><span class="no">5</span><a href="#l5">Lists with ListView</a><span class="dots"></span></li><li><span class="no">6</span><a href="#l6">Set up the project</a><span class="dots"></span></li><li><span class="no">7</span><a href="#l7">Check yourself</a><span class="dots"></span></li><li><span class="no">8</span><a href="#l8">Homework</a><span class="dots"></span></li><li><span class="no">A</span><a href="#l9">Words and links</a><span class="dots"></span></li></ol><section id="l1" class="sec"><span class="sn">01</span><h2>The app we built</h2><p>The app has two screens. The Home screen shows "Welcome" and a button. The button opens the Todo List screen, where each task is a blue card with its name, a note and a checkbox you can tap.</p><h3>Try it: written by hand vs ListView.builder</h3>
+<p>We started the session with a single page: the Todo screen with three cards typed out one by one. No Home screen, no navigation, no checkboxes. By the end we had two screens, ticking checkboxes and <code>ListView.builder</code>, which writes the card once and repeats it for every task. Both phones below run the app. Under each one you can see the Navigator stack, the lists the Todo screen holds, and the code that ran for each tap.</p>
+<div class="pdemo" id="pdemo10">
+<div class="pd-code"><span>Change the lists in the code:</span><button data-add>+ Add a task</button><button data-rm>− Remove the last task</button><span class="pd-n">The lists now hold <b class="pd-cnt">3</b> tasks.</span></div>
+<div class="pd-grid"><div class="pd-col" data-app="hand"><div class="pd-lab"><i></i><span>Start of session · one hardcoded page</span></div><div class="phone"><div class="scr"><div class="vp"></div></div></div><button class="pd-reset" data-restart>Restart app</button><div class="pd-mem"></div><ul class="pd-log"></ul></div><div class="pd-col" data-app="build"><div class="pd-lab"><i></i><span>End of session · two screens + ListView.builder</span></div><div class="phone"><div class="scr"><div class="vp"></div></div></div><button class="pd-reset" data-restart>Restart app</button><div class="pd-mem"></div><ul class="pd-log"></ul></div></div>
+<div class="pd-try"><h4>Try this</h4><ol>
+<li data-t="1"><span class="bx"></span><span>On the right phone, open the To-Do list and tick a task. Watch <code>isChecked</code> change under the phone.</span></li>
+<li data-t="2"><span class="bx"></span><span>Press <strong>+ Add a task</strong> while the list is open. Which phone shows the new task? Then remove tasks until only two are left.</span></li>
+<li data-t="3"><span class="bx"></span><span>On the right phone, tick a task, go back, and open the list again. Are your ticks still there?</span></li>
+</ol></div></div>
+<p class="cap">The phones are a web copy of the app, drawn to look like what Flutter shows, not a real Flutter build. The red screen is what Flutter shows in debug mode when the code asks a list for an index it does not have.</p><div class="note"><b class="l">Keep the last question in mind</b><p>The ticks disappear when you leave the Todo screen, because the lists live inside it. That is not a bug in our code; it is how a <code>State</code> works. The next sessions are about fixing exactly this.</p></div></section><section id="l2" class="sec"><span class="sn">02</span><h2>Where everything lives</h2><p>This is the whole project at the end of the session, in a window that works like VS Code. Open any file in the tree, read it in full, and use <strong>Copy file</strong> to copy it into your own project, or <strong>Download all files</strong> (top of the file tree) to get the whole <code>lib</code> folder as a zip. Every lesson below has <strong>Line</strong> buttons: press one and the viewer opens that file and highlights those lines.</p><div id="ide"></div><div class="legend"><span><i style="background:#61afef"></i> main.dart</span><span><i style="background:#56b6c2"></i> views</span></div><p class="cap">Three Dart files. <code>main.dart</code> starts the app and lists the routes; it imports both screens. The two screens do not import each other: Home opens the Todo screen by its route name, <code>'/toDo'</code>.</p></section><section id="l3" class="sec"><span class="sn">03</span><h2>Moving between screens</h2><p>In Flutter every screen is a widget, usually a <code>Scaffold</code>. The <strong>Navigator</strong> keeps the open screens in a stack, like a pile of plates. You only see the plate on top. <strong>push</strong> puts a new screen on top, and <strong>pop</strong> takes the top one off so the screen underneath shows again. The stack under each phone in section 1 is exactly this pile.</p><h3>Giving every screen a name</h3><div class="fh"><code>lib/main.dart</code><button type="button" class="rf open" data-sl data-file="main.dart">Open in viewer</button></div><ol class="rl"><li><button type="button" class="rf" data-sl data-file="main.dart" data-a="6" data-b="7">Lines 6–7</button><span><strong><code>main()</code></strong> is where every Dart program starts. <code>runApp</code> draws <code>MyApp</code> on the screen.</span></li><li><button type="button" class="rf" data-sl data-file="main.dart" data-a="15" data-b="15">Line 15</button><span><strong><code>MaterialApp</code></strong> wraps the whole app and owns the Navigator.</span></li><li><button type="button" class="rf" data-sl data-file="main.dart" data-a="16" data-b="16">Line 16</button><span>Hides the red "DEBUG" ribbon in the corner.</span></li><li><button type="button" class="rf" data-sl data-file="main.dart" data-a="20" data-b="20">Line 20</button><span><strong><code>initialRoute</code></strong> is the screen the app opens on.</span></li><li><button type="button" class="rf" data-sl data-file="main.dart" data-a="23" data-b="25">Lines 23–25</button><span><strong><code>routes</code></strong> is a Map: the name on the left, a small function that builds the screen on the right. The name has to match exactly: <code>'/todo'</code> and <code>'/toDo'</code> are two different names.</span></li></ol><h3>Opening the Todo screen</h3><div class="fh"><code>lib/views/home_screen.dart</code><button type="button" class="rf open" data-sl data-file="views/home_screen.dart">Open in viewer</button></div><ol class="rl"><li><button type="button" class="rf" data-sl data-file="views/home_screen.dart" data-a="19" data-b="19">Line 19</button><span><strong>A button</strong> with a raised, rounded look.</span></li><li><button type="button" class="rf" data-sl data-file="views/home_screen.dart" data-a="23" data-b="23">Line 23</button><span><strong><code>pushNamed</code></strong> puts the screen named <code>'/toDo'</code> on top of Home. <code>context</code> tells Flutter where we are in the app.</span></li><li><button type="button" class="rf" data-sl data-file="views/home_screen.dart" data-a="26" data-b="27">Lines 26–27</button><span><strong>Replace instead of push.</strong> Home is taken off and the Todo screen takes its place, so there is no back arrow. Try it with the switch above the phones.</span></li><li><button type="button" class="rf" data-sl data-file="views/home_screen.dart" data-a="28" data-b="32">Lines 28–32</button><span><strong>Push without a name.</strong> <code>MaterialPageRoute</code> builds the screen directly. This needs <code>import 'todo_screen.dart';</code> at the top.</span></li></ol><h3>Try it: push vs replace</h3><p>Both phones run the same app. The only difference is the line inside the Home button. Open the list on both, then look for the back arrow and at the stack under each phone.</p>
+<div class="pdemo" id="nav10"><div class="pd-grid"><div class="pd-col" data-m="push"><div class="pd-lab"><i></i><span>pushNamed</span></div><code class="pd-line">Navigator.pushNamed(context, '/toDo');</code><div class="phone"><div class="scr"><div class="vp"></div></div></div><button class="pd-reset" data-restart>Restart app</button><div class="pd-mem"></div><ul class="pd-log"></ul></div><div class="pd-col" data-m="replace"><div class="pd-lab"><i></i><span>pushReplacementNamed</span></div><code class="pd-line">Navigator.pushReplacementNamed(context, '/toDo');</code><div class="phone"><div class="scr"><div class="vp"></div></div></div><button class="pd-reset" data-restart>Restart app</button><div class="pd-mem"></div><ul class="pd-log"></ul></div></div>
+<p class="pd-sd" style="margin:14px 0 0">With <strong>push</strong>, Home stays underneath, so the Todo screen gets a back arrow. With <strong>replace</strong>, Home is taken off the stack. There is nothing to go back to, so there is no back arrow; on Android the system back gesture would close the app. Use <strong>Restart app</strong> to start again.</p></div><h3>Going back</h3><p>After a push, the new screen's <code>AppBar</code> shows a back arrow by itself, and tapping it calls <code>Navigator.pop</code> for you. You can also call <code>Navigator.pop(context)</code> yourself, for example from an <code>ElevatedButton</code>.</p><table><thead><tr><th>Method</th><th>What happens to the stack</th><th>Back arrow</th><th>Typical use</th></tr></thead><tbody><tr><td><code>push</code>, <code>pushNamed</code></td><td>New screen added on top</td><td>Yes</td><td>Open a list or a details page</td></tr><tr><td><code>pop</code></td><td>Top screen removed</td><td>n/a</td><td>Go back, close a screen</td></tr><tr><td><code>pushReplacement</code>, <code>pushReplacementNamed</code></td><td>Current screen swapped for the new one</td><td>No</td><td>After login or a splash screen</td></tr></tbody></table></section><section id="l4" class="sec"><span class="sn">04</span><h2>State and setState</h2><p>A <code>StatelessWidget</code> never changes after it is drawn. A <code>StatefulWidget</code> holds data, called <strong>state</strong>, that can change while the app runs, and the screen redraws when it does.</p><table><thead><tr><th></th><th>StatelessWidget</th><th>StatefulWidget</th></tr></thead><tbody><tr><td>Can its data change while the app runs?</td><td>No</td><td>Yes</td></tr><tr><td>In our app</td><td><code>HomeScreen</code>: a text and a button</td><td><code>TodoScreen</code>: the checkboxes change</td></tr><tr><td>Number of classes</td><td>1</td><td>2: the widget and its <code>State</code> class</td></tr></tbody></table><div class="fh"><code>lib/views/todo_screen.dart</code><button type="button" class="rf open" data-sl data-file="views/todo_screen.dart">Open in viewer</button></div><ol class="rl"><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="10" data-b="10">Line 10</button><span><strong>The widget.</strong> It only says which <code>State</code> class to use.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="14" data-b="14">Line 14</button><span><strong><code>createState</code></strong> makes the <code>State</code> object. Flutter makes a new one every time the screen is opened.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="17" data-b="17">Line 17</button><span><strong>The <code>State</code> class</strong> holds the data and the <code>build</code> method. The <code>_</code> at the start makes it private: only this file can use it.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="18" data-b="20">Lines 18–20</button><span><strong>Three lists that work together.</strong> The same index in each list describes the same task, and counting starts at 0: index 0 is <code>'Buy Groceries'</code>, <code>'note 1'</code>, <code>false</code>.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="23" data-b="23">Line 23</button><span><strong>An action</strong> that gets the index of the task that was tapped.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="25" data-b="25">Line 25</button><span><strong>Flip the value.</strong> <code>!</code> means <em>not</em>, so <code>!false</code> is <code>true</code> and each tap flips it.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="24" data-b="11">Lines 24–11</button><span><strong><code>setState</code></strong> tells Flutter: something changed, run <code>build()</code> again. Change the value without it and memory changes, but the screen stays the same.</span></li></ol><h3>The ternary operator <code>? :</code></h3><div class="fh"><code>lib/views/todo_screen.dart</code><button type="button" class="rf open" data-sl data-file="views/todo_screen.dart">Open in viewer</button></div><ol class="rl"><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="72" data-b="75">Lines 72–75</button><span>Read it as: is it checked? If yes, the filled box; otherwise, the empty box. It is a short <code>if</code> / <code>else</code> that gives back a value.</span></li></ol><button type="button" class="ph" data-ph10="todo">Tick a task on the phone</button><div class="note"><b class="l">Where the state lives</b><p>The three lists live inside <code>_TodoScreenState</code>. When you press back, the Todo screen is popped and its <code>State</code> is thrown away together with the lists. Open the screen again and <code>createState</code> makes a fresh one, with every task unticked. Try it in section 1.</p></div></section><section id="l5" class="sec"><span class="sn">05</span><h2>Lists with ListView</h2><p>A <code>Column</code> puts widgets under each other but does not scroll, so with too many items you get the yellow-and-black overflow stripes. A <code>ListView</code> is a column that scrolls.</p><h3>Try it: Column, ListView, ListView.builder</h3><p>Three versions of the Todo screen with the same eight tasks. Scroll each phone, then add and remove tasks with the buttons and see which version follows the list.</p>
+<div class="pdemo" id="list10"><div class="pd-code"><span>Change the lists in the code:</span><button data-add>+ Add a task</button><button data-rm>− Remove the last task</button><span class="pd-n">The lists now hold <b class="pd-cnt">8</b> tasks.</span></div>
+<div class="pd-grid three"><div class="pd-col" data-v="col"><div class="pd-lab"><i></i><span>Column</span></div><div class="phone"><div class="scr"><div class="vp"></div></div></div><pre class="pd-snip">body: Column(
+  children: [
+    Container(... taskName[0] ...),
+    Container(... taskName[1] ...),
+    // ... 8 cards by hand
+  ],
+),</pre><p class="pd-st"></p></div><div class="pd-col" data-v="lv"><div class="pd-lab"><i></i><span>ListView</span></div><div class="phone"><div class="scr"><div class="vp"></div></div></div><pre class="pd-snip">body: ListView(
+  children: [
+    Container(... taskName[0] ...),
+    Container(... taskName[1] ...),
+    // ... 8 cards by hand
+  ],
+),</pre><p class="pd-st"></p></div><div class="pd-col" data-v="lb"><div class="pd-lab"><i></i><span>ListView.builder</span></div><div class="phone"><div class="scr"><div class="vp"></div></div></div><pre class="pd-snip">body: ListView.builder(
+  itemCount: taskName.length,
+  itemBuilder: (context, index) {
+    return Container(
+      ... taskName[index] ...
+    );
+  },
+),</pre><p class="pd-st"></p></div></div></div>
+<p class="cap">The yellow and black stripes are what Flutter draws in debug mode when a <code>Column</code> is taller than the space it has. The content below them is cut off and cannot be reached.</p><h3>First version: cards written by hand</h3><figure class="code"><div class="vtb"><div class="vt "><svg class="ic" viewBox="0 0 10 10"><path d="M5 .4 9.6 5 5 9.6.4 5z" fill="#38b6ff"/><path d="M5 2.6 7.4 5 5 7.4 2.6 5z" fill="#181818"/></svg><span class="fn">the first version (shortened)</span></div></div><div class="cb"><div class="ln"><span class="n">1</span><span class="g"></span><span class="x"><span class="t">ListView</span>(</span><span></span></div><div class="ln"><span class="n">2</span><span class="g"></span><span class="x">  <span class="v">children:</span> [</span><span></span></div><div class="ln"><span class="n">3</span><span class="g"></span><span class="x">    <span class="t">Container</span>(</span><span></span></div><div class="ln"><span class="n">4</span><span class="g"></span><span class="x">      <span class="c">// ... the blue card</span></span><span></span></div><div class="ln"><span class="n">5</span><span class="g"></span><span class="x">      <span class="v">child:</span> <span class="t">Text</span>(<span class="v">taskName</span>[<span class="nm">0</span>]),</span><span></span></div><div class="ln"><span class="n">6</span><span class="g"></span><span class="x">    ),</span><span></span></div><div class="ln"><span class="n">7</span><span class="g"></span><span class="x">    <span class="t">Container</span>(</span><span></span></div><div class="ln"><span class="n">8</span><span class="g"></span><span class="x">      <span class="c">// ... the same card again</span></span><span></span></div><div class="ln"><span class="n">9</span><span class="g"></span><span class="x">      <span class="v">child:</span> <span class="t">Text</span>(<span class="v">taskName</span>[<span class="nm">1</span>]),</span><span></span></div><div class="ln"><span class="n">10</span><span class="g"></span><span class="x">    ),</span><span></span></div><div class="ln"><span class="n">11</span><span class="g"></span><span class="x">    <span class="t">Container</span>(</span><span></span></div><div class="ln"><span class="n">12</span><span class="g"></span><span class="x">      <span class="c">// ... and again</span></span><span></span></div><div class="ln"><span class="n">13</span><span class="g"></span><span class="x">      <span class="v">child:</span> <span class="t">Text</span>(<span class="v">taskName</span>[<span class="nm">2</span>]),</span><span></span></div><div class="ln"><span class="n">14</span><span class="g"></span><span class="x">    ),</span><span></span></div><div class="ln"><span class="n">15</span><span class="g"></span><span class="x">  ],</span><span></span></div><div class="ln"><span class="n">16</span><span class="g"></span><span class="x">),</span><span></span></div></div></figure><p>It works, but the same <code>Container</code> is written three times. With 100 tasks we would write it 100 times. And the number of cards does not follow the list: add a task and nothing new appears; remove one and <code>taskName[2]</code> asks for an index that is not there. The left phone in section 1 does exactly this.</p><h3>Final version: ListView.builder</h3><div class="fh"><code>lib/views/todo_screen.dart</code><button type="button" class="rf open" data-sl data-file="views/todo_screen.dart">Open in viewer</button></div><ol class="rl"><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="36" data-b="36">Line 36</button><span><strong><code>ListView.builder</code></strong> builds the cards for you, one per task.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="38" data-b="38">Line 38</button><span><strong><code>itemCount</code></strong> is how many cards to build. <code>taskName.length</code> keeps it equal to the data, so the screen follows the list.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="41" data-b="41">Line 41</button><span><strong><code>itemBuilder</code></strong> is a function Flutter calls once for each index, 0, then 1, then 2. Each call returns the card for that one task. It only builds the cards that are on screen, so it stays fast with thousands of items.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="58" data-b="58">Line 58</button><span><strong><code>index</code> picks the data.</strong> The card is written once and shows a different task on every call.</span></li></ol><h3>The card, piece by piece</h3><div class="fh"><code>lib/views/todo_screen.dart</code><button type="button" class="rf open" data-sl data-file="views/todo_screen.dart">Open in viewer</button></div><ol class="rl"><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="42" data-b="42">Line 42</button><span><strong><code>Container</code></strong> is the blue box.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="43" data-b="43">Line 43</button><span><strong><code>margin</code></strong> is space <em>outside</em> the box, between cards.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="44" data-b="44">Line 44</button><span><strong><code>padding</code></strong> is space <em>inside</em> the box, around the text.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="45" data-b="47">Lines 45–47</button><span><strong><code>BoxDecoration</code></strong> gives the rounded corners and the colour.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="49" data-b="49">Line 49</button><span><strong><code>Row</code></strong> puts the texts and the checkbox side by side.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="53" data-b="53">Line 53</button><span><strong><code>Expanded</code></strong> lets the texts take all the free width, which pushes the checkbox to the right edge.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="55" data-b="55">Line 55</button><span><strong><code>CrossAxisAlignment.start</code></strong> puts the name and the note on the left.</span></li><li><button type="button" class="rf" data-sl data-file="views/todo_screen.dart" data-a="68" data-b="70">Lines 68–70</button><span><strong><code>IconButton</code></strong> is a tappable icon. <code>onPressed</code> calls <code>checkTask(index)</code> with the index of this card.</span></li></ol><div class="note"><b class="l">A common error</b><p>A <code>ListView</code> inside a <code>Column</code> without <code>Expanded</code> fails with "Vertical viewport was given unbounded height". If a <code>ListView</code> sits under other widgets, wrap it in <code>Expanded</code>. You will need this in the homework.</p></div></section><section id="l6" class="sec"><span class="sn">06</span><h2>Set up the project</h2><ol class="steps">
+<li><span><strong>Create a new Flutter project.</strong> In VS Code open the Command Palette (Ctrl+Shift+P, or Cmd+Shift+P on Mac), choose <strong>Flutter: New Project</strong>, then <strong>Application</strong>. From a terminal you can run <code>flutter create todo_app</code> instead. In Meraky Builder, create a new Flutter project the same way.</span></li>
+<li><span><strong>Add the Material package.</strong> In a terminal inside the project folder run <code>flutter pub add material_ui</code>. It needs Flutter 3.47 or newer; if the command complains, run <code>flutter upgrade</code> first.</span></li>
+<li><span><strong>Make the <code>views</code> folder</strong> inside <code>lib</code>: right-click <code>lib</code>, choose <strong>New Folder</strong>, type <code>views</code>. Then create <code>home_screen.dart</code> and <code>todo_screen.dart</code> inside it.</span></li>
+<li><span><strong>Copy the code in.</strong> In the viewer in section 2, open each file, press <strong>Copy file</strong> and paste it, replacing everything in <code>main.dart</code>. Shortcut: <strong>Download all files</strong> at the top of the file tree gives you the whole <code>lib</code> folder as a zip.</span></li>
+<li><span><strong>Save and run.</strong> Pick a device in the bottom-right corner (an emulator, Chrome or your phone) and press F5, or run <code>flutter run</code>.</span></li>
+<li><span><strong>Check it works.</strong> You should see "Welcome" and a button. The button opens the Todo List, the back arrow returns to Home, and the checkboxes tick.</span></li>
+</ol>
+<div class="note"><b class="l">Before next session</b><p>You will code on your own machine, so install one of these if you have not yet: <a href="https://meraky.dev/#builder">Meraky Builder</a>, or <a href="https://docs.flutter.dev/install/with-vs-code">VS Code with Flutter</a>.</p></div></section><section id="l7" class="sec"><span class="sn">07</span><h2>Check yourself</h2><div class="q"><strong>1.</strong> You call <code>Navigator.pushReplacementNamed(context, '/toDo')</code> from Home. What happens?<ol><li>The Todo screen opens on top of Home, with a back arrow</li><li>Home is swapped for the Todo screen, so there is no back arrow</li><li>Nothing, because the route needs a <code>MaterialPageRoute</code></li></ol></div>
+<div class="q"><strong>2.</strong> Why is <code>TodoScreen</code> a <code>StatefulWidget</code> and <code>HomeScreen</code> a <code>StatelessWidget</code>?<ol><li>Because <code>TodoScreen</code> has data that changes while the app runs</li><li>Because <code>TodoScreen</code> has an <code>AppBar</code></li><li>Because only one screen can be stateless</li></ol></div>
+<div class="q"><strong>3.</strong> You change <code>isChecked[index]</code> but forget <code>setState</code>. What do you see?<ol><li>An error</li><li>The value changes in memory, but the checkbox on screen stays the same</li><li>The app goes back to Home</li></ol></div>
+<div class="q"><strong>4.</strong> You add a fourth task to the three lists. What else must change for it to appear?<ol><li>Nothing, as long as <code>itemCount</code> is <code>taskName.length</code></li><li>You must add a fourth <code>Container</code></li><li>You must change <code>itemCount</code> to 4</li></ol></div>
+<div class="q"><strong>5.</strong> You tick two tasks, press back, and open the Todo screen again. The ticks are gone. Why?<ol><li>The lists were never saved because of a missing <code>setState</code></li><li>The Todo screen's <code>State</code>, with its lists, was thrown away when it was popped</li><li><code>pushNamed</code> always deletes data</li></ol></div></section><section id="l8" class="sec"><span class="sn">08</span><h2>Homework</h2><p>Two questions, both on the same Todo app (start from section 6). Every requirement counts toward full marks. Some of them use things we have not covered yet; the keywords under each question tell you what to look up on <a href="https://docs.flutter.dev">docs.flutter.dev</a> or <a href="https://api.flutter.dev">api.flutter.dev</a>.</p>
+<div class="note"><b class="l">Due next session</b><p>Bring the project running on your laptop and one screenshot per question. Please do not copy a full solution from the internet or from AI: we will rebuild parts of it together in class.</p></div>
+<h3>Question 1. Upgrade the Todo List screen</h3><p>Change <code>todo_screen.dart</code> so that all of these are true:</p>
+<ol class="steps">
+<li><span>The list has at least 6 tasks, each with its own note (add 3 of your own, for example "Buy man'oushe from the furn"). <code>itemCount</code> is not a hard-coded number.</span></li>
+<li><span>Each task name starts with its number: "1. Buy Groceries", "2. Project Refactor", and so on (use <code>index</code>).</span></li>
+<li><span>A checked task has its name crossed out and its card turns grey. Unchecked, it goes back to normal.</span></li>
+<li><span>A divider line is drawn between tasks, using a different <code>ListView</code> constructor than <code>ListView.builder</code>.</span></li>
+<li><span>The AppBar title shows how many tasks are done, for example "2 / 6 done". Count them with a <code>for</code> loop over <code>isChecked</code>; it updates every time a checkbox is tapped.</span></li>
+<li><span>Under the list there is a "Back to Home" button that goes back with <code>Navigator.pop</code>.</span></li>
+</ol>
+<p class="cap">Look up: <code>TextDecoration.lineThrough</code>, <code>ListView.separated</code>, <code>Divider</code>, "Dart for loop", <code>Expanded</code> (for a ListView inside a Column).</p>
+<h3>Question 2. Task Details screen and sharing data between screens</h3><p>Add a third screen so that all of these are true:</p>
+<ol class="steps">
+<li><span>A new file <code>views/task_details_screen.dart</code> with a widget called <code>TaskDetailsScreen</code>.</span></li>
+<li><span>The screen receives the task's name, note and isDone from the Todo screen. It does not keep its own copy of the lists.</span></li>
+<li><span>Tapping a task card on the Todo screen opens the details of that task, using <code>Navigator.push</code> and <code>MaterialPageRoute</code>.</span></li>
+<li><span>The details screen has an AppBar titled "Task Details", shows the name in big bold text with the note under it, and the text "Done ✅" or "Not done yet".</span></li>
+<li><span>A "Mark as done" button goes back to the list, and that task's checkbox is now checked on the Todo screen. The details screen cannot change the lists directly, so it has to send a value back.</span></li>
+<li><span>The Home screen shows "You finished X tasks" under "Welcome", and the number is right after you come back from the Todo list. Try to make it work. If you cannot, write 2 or 3 sentences in a code comment on why it is hard: where does the data live, and which screens need it?</span></li>
+<li><span>Reading only, no code: look up <strong>Riverpod</strong> (<a href="https://riverpod.dev">riverpod.dev</a>) and write 2 or 3 sentences on the problem it solves. It is coming up in the next sessions.</span></li>
+<li><span>Bonus: register the details screen in <code>routes</code> as <code>'/details'</code> and open it with <code>pushNamed</code>, sending the data as <code>arguments</code>.</span></li>
+</ol>
+<p class="cap">Look up: "Flutter pass data to a new screen", "Flutter return data from a screen", <code>await Navigator.push</code>, <code>Navigator.pop(context, value)</code>, constructor parameters, <code>InkWell</code> or <code>GestureDetector</code> (onTap), "Flutter lifting state up", <code>pushNamed</code> arguments.</p></section><section id="l9" class="sec"><span class="sn">A</span><h2>Words and links</h2><table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td>Widget</td><td>Anything you see on the screen: a text, a button, a whole screen</td></tr><tr><td><code>Scaffold</code></td><td>The basic layout of a screen: an <code>AppBar</code> on top and a <code>body</code></td></tr><tr><td>Navigator</td><td>Keeps the open screens in a stack; you see the one on top</td></tr><tr><td>Route</td><td>A screen the Navigator can open. A named route has a name like <code>'/toDo'</code></td></tr><tr><td>push / pop</td><td>Put a screen on top of the stack / take the top one off</td></tr><tr><td><code>context</code></td><td>Where a widget is in the app; the Navigator needs it</td></tr><tr><td><code>StatelessWidget</code></td><td>A widget whose data never changes after it is drawn</td></tr><tr><td><code>StatefulWidget</code> / <code>State</code></td><td>A widget whose data can change / the class that holds that data and builds the screen</td></tr><tr><td><code>setState</code></td><td>"Something changed, draw again": runs <code>build()</code> with the new values</td></tr><tr><td>List / index</td><td>An ordered group of values / the position of one value, starting at 0</td></tr><tr><td><code>ListView.builder</code></td><td>A scrolling list that builds one item per index with <code>itemBuilder</code></td></tr><tr><td><code>itemCount</code></td><td>How many items <code>ListView.builder</code> should build</td></tr><tr><td><code>Expanded</code></td><td>Makes a child of a <code>Row</code> or <code>Column</code> take all the free space</td></tr><tr><td>Ternary <code>? :</code></td><td>A short <code>if</code> / <code>else</code> that gives back a value</td></tr></tbody></table><h3>Where to read more</h3><p><a href="https://docs.flutter.dev/cookbook/navigation/navigation-basics">Navigate to a new screen and back</a> · <a href="https://docs.flutter.dev/cookbook/navigation/named-routes">Navigate with named routes</a> · <a href="https://docs.flutter.dev/cookbook/navigation/passing-data">Send data to a new screen</a> · <a href="https://docs.flutter.dev/cookbook/navigation/returning-data">Return data from a screen</a> · <a href="https://docs.flutter.dev/cookbook/lists/long-lists">Work with long lists</a> · <a href="https://api.flutter.dev/flutter/widgets/ListView-class.html">ListView class</a> · <a href="https://dart.dev/language/loops">Dart loops</a></p></section></div><script type="application/json" id="ide-data">{"root": "todo_app", "start": "views/todo_screen.dart", "files": [{"path": "main.dart", "name": "main.dart", "yaml": false, "layer": "Entry", "role": "Starts the app and lists the routes.", "raw": ["import 'package:material_ui/material_ui.dart';", "", "import 'views/home_screen.dart';", "import 'views/todo_screen.dart';", "", "void main() {", "  runApp(const MyApp());", "}", "", "class MyApp extends StatelessWidget {", "  const MyApp({super.key});", "", "  @override", "  Widget build(BuildContext context) {", "    return MaterialApp(", "      debugShowCheckedModeBanner: false,", "      title: 'Todo App',", "", "      // The first screen the app opens on.", "      initialRoute: '/home',", "", "      // A \"map\" of names -> screens. We use these names with Navigator.pushNamed.", "      routes: {", "        '/home': (context) => const HomeScreen(),", "        '/toDo': (context) => const TodoScreen(),", "      },", "    );", "  }", "}"], "lines": ["<span class=\"kc\">import<\/span> <span class=\"s\">'<\/span><span class=\"s\">package:material_ui/material_ui.dart<\/span><span class=\"s\">'<\/span>;", "", "<span class=\"kc\">import<\/span> <span class=\"s\">'<\/span><span class=\"s\">views/home_screen.dart<\/span><span class=\"s\">'<\/span>;", "<span class=\"kc\">import<\/span> <span class=\"s\">'<\/span><span class=\"s\">views/todo_screen.dart<\/span><span class=\"s\">'<\/span>;", "", "<span class=\"t\">void<\/span> <span class=\"f\">main<\/span>() {", "  <span class=\"f\">runApp<\/span>(<span class=\"k\">const<\/span> <span class=\"t\">MyApp<\/span>());", "}", "", "<span class=\"k\">class<\/span> <span class=\"t\">MyApp<\/span> <span class=\"k\">extends<\/span> <span class=\"t\">StatelessWidget<\/span> {", "  <span class=\"k\">const<\/span> <span class=\"t\">MyApp<\/span>({<span class=\"k\">super<\/span>.<span class=\"v\">key<\/span>});", "", "  <span class=\"dec\">@override<\/span>", "  <span class=\"t\">Widget<\/span> <span class=\"f\">build<\/span>(<span class=\"t\">BuildContext<\/span> <span class=\"v\">context<\/span>) {", "    <span class=\"kc\">return<\/span> <span class=\"t\">MaterialApp<\/span>(", "      <span class=\"v\">debugShowCheckedModeBanner:<\/span> <span class=\"k\">false<\/span>,", "      <span class=\"v\">title:<\/span> <span class=\"s\">'<\/span><span class=\"s\">Todo App<\/span><span class=\"s\">'<\/span>,", "", "      <span class=\"c\">// The first screen the app opens on.<\/span>", "      <span class=\"v\">initialRoute:<\/span> <span class=\"s\">'<\/span><span class=\"s\">/home<\/span><span class=\"s\">'<\/span>,", "", "      <span class=\"c\">// A \"map\" of names -&gt; screens. We use these names with Navigator.pushNamed.<\/span>", "      <span class=\"v\">routes:<\/span> {", "        <span class=\"s\">'<\/span><span class=\"s\">/home<\/span><span class=\"s\">'<\/span><span class=\"o\">:<\/span> (<span class=\"v\">context<\/span>) <span class=\"o\">=<\/span><span class=\"o\">&gt;<\/span> <span class=\"k\">const<\/span> <span class=\"t\">HomeScreen<\/span>(),", "        <span class=\"s\">'<\/span><span class=\"s\">/toDo<\/span><span class=\"s\">'<\/span><span class=\"o\">:<\/span> (<span class=\"v\">context<\/span>) <span class=\"o\">=<\/span><span class=\"o\">&gt;<\/span> <span class=\"k\">const<\/span> <span class=\"t\">TodoScreen<\/span>(),", "      },", "    );", "  }", "}"], "imports": ["views/home_screen.dart", "views/todo_screen.dart"], "pkgs": ["material_ui"], "usedBy": []}, {"path": "views/home_screen.dart", "name": "home_screen.dart", "yaml": false, "layer": "View", "role": "The first screen: \"Welcome\" and a button that opens the list.", "raw": ["import 'package:material_ui/material_ui.dart';", "", "class HomeScreen extends StatelessWidget {", "  const HomeScreen({super.key});", "", "  @override", "  Widget build(BuildContext context) {", "    return Scaffold(", "      appBar: AppBar(", "        title: const Text('Home Screen'),", "        backgroundColor: Colors.yellow,", "      ),", "      body: Center(", "        child: Column(", "          mainAxisAlignment: MainAxisAlignment.center,", "          children: [", "            const Text('Welcome', style: TextStyle(fontSize: 30)),", "            const SizedBox(height: 20),", "            ElevatedButton(", "              onPressed: () {", "                // Opens the Todo screen ON TOP of the Home screen.", "                // The AppBar of the Todo screen will show a back arrow automatically.", "                Navigator.pushNamed(context, '/toDo');", "", "                // Other ways we saw in class:", "                // 1) Replace Home with Todo (no back arrow):", "                //    Navigator.pushReplacementNamed(context, '/toDo');", "                // 2) Without route names (needs: import 'todo_screen.dart';):", "                //    Navigator.push(", "                //      context,", "                //      MaterialPageRoute(builder: (context) => const TodoScreen()),", "                //    );", "              },", "              child: const Text('Go to To-Do List', style: TextStyle(fontSize: 30)),", "            ),", "          ],", "        ),", "      ),", "    );", "  }", "}"], "lines": ["<span class=\"kc\">import<\/span> <span class=\"s\">'<\/span><span class=\"s\">package:material_ui/material_ui.dart<\/span><span class=\"s\">'<\/span>;", "", "<span class=\"k\">class<\/span> <span class=\"t\">HomeScreen<\/span> <span class=\"k\">extends<\/span> <span class=\"t\">StatelessWidget<\/span> {", "  <span class=\"k\">const<\/span> <span class=\"t\">HomeScreen<\/span>({<span class=\"k\">super<\/span>.<span class=\"v\">key<\/span>});", "", "  <span class=\"dec\">@override<\/span>", "  <span class=\"t\">Widget<\/span> <span class=\"f\">build<\/span>(<span class=\"t\">BuildContext<\/span> <span class=\"v\">context<\/span>) {", "    <span class=\"kc\">return<\/span> <span class=\"t\">Scaffold<\/span>(", "      <span class=\"v\">appBar:<\/span> <span class=\"t\">AppBar<\/span>(", "        <span class=\"v\">title:<\/span> <span class=\"k\">const<\/span> <span class=\"t\">Text<\/span>(<span class=\"s\">'<\/span><span class=\"s\">Home Screen<\/span><span class=\"s\">'<\/span>),", "        <span class=\"v\">backgroundColor:<\/span> <span class=\"t\">Colors<\/span>.<span class=\"v\">yellow<\/span>,", "      ),", "      <span class=\"v\">body:<\/span> <span class=\"t\">Center<\/span>(", "        <span class=\"v\">child:<\/span> <span class=\"t\">Column<\/span>(", "          <span class=\"v\">mainAxisAlignment:<\/span> <span class=\"t\">MainAxisAlignment<\/span>.<span class=\"v\">center<\/span>,", "          <span class=\"v\">children:<\/span> [", "            <span class=\"k\">const<\/span> <span class=\"t\">Text<\/span>(<span class=\"s\">'<\/span><span class=\"s\">Welcome<\/span><span class=\"s\">'<\/span>, <span class=\"v\">style:<\/span> <span class=\"t\">TextStyle<\/span>(<span class=\"v\">fontSize:<\/span> <span class=\"nm\">30<\/span>)),", "            <span class=\"k\">const<\/span> <span class=\"t\">SizedBox<\/span>(<span class=\"v\">height:<\/span> <span class=\"nm\">20<\/span>),", "            <span class=\"t\">ElevatedButton<\/span>(", "              <span class=\"f\">onPressed:<\/span> () {", "                <span class=\"c\">// Opens the Todo screen ON TOP of the Home screen.<\/span>", "                <span class=\"c\">// The AppBar of the Todo screen will show a back arrow automatically.<\/span>", "                <span class=\"t\">Navigator<\/span>.<span class=\"f\">pushNamed<\/span>(<span class=\"v\">context<\/span>, <span class=\"s\">'<\/span><span class=\"s\">/toDo<\/span><span class=\"s\">'<\/span>);", "", "                <span class=\"c\">// Other ways we saw in class:<\/span>", "                <span class=\"c\">// 1) Replace Home with Todo (no back arrow):<\/span>", "                <span class=\"c\">//    Navigator.pushReplacementNamed(context, '/toDo');<\/span>", "                <span class=\"c\">// 2) Without route names (needs: import 'todo_screen.dart';):<\/span>", "                <span class=\"c\">//    Navigator.push(<\/span>", "                <span class=\"c\">//      context,<\/span>", "                <span class=\"c\">//      MaterialPageRoute(builder: (context) =&gt; const TodoScreen()),<\/span>", "                <span class=\"c\">//    );<\/span>", "              },", "              <span class=\"v\">child:<\/span> <span class=\"k\">const<\/span> <span class=\"t\">Text<\/span>(<span class=\"s\">'<\/span><span class=\"s\">Go to To-Do List<\/span><span class=\"s\">'<\/span>, <span class=\"v\">style:<\/span> <span class=\"t\">TextStyle<\/span>(<span class=\"v\">fontSize:<\/span> <span class=\"nm\">30<\/span>)),", "            ),", "          ],", "        ),", "      ),", "    );", "  }", "}"], "imports": [], "pkgs": ["material_ui"], "usedBy": ["main.dart"]}, {"path": "views/todo_screen.dart", "name": "todo_screen.dart", "yaml": false, "layer": "View", "role": "The Todo list. Holds the three lists and draws one card per task.", "raw": ["import 'package:material_ui/material_ui.dart';", "", "// Each task has 3 pieces of information:", "//   - task name", "//   - task notes", "//   - isDone (checked or not)", "// We keep them in 3 lists. The same index = the same task.", "//   index 0 -> 'Buy Groceries', 'note 1', false", "", "class TodoScreen extends StatefulWidget {", "  const TodoScreen({super.key});", "", "  @override", "  State<TodoScreen> createState() => _TodoScreenState();", "}", "", "class _TodoScreenState extends State<TodoScreen> {", "  List<String> taskName = ['Buy Groceries', 'Project Refactor', 'Gym Session'];", "  List<String> notes = ['note 1', 'note 2', 'note 3'];", "  List<bool> isChecked = [false, false, false];", "", "  // Flips the checkbox of one task, then setState redraws the screen.", "  void checkTask(int index) {", "    setState(() {", "      isChecked[index] = !isChecked[index];", "    });", "  }", "", "  @override", "  Widget build(BuildContext context) {", "    return Scaffold(", "      appBar: AppBar(", "        title: const Text('Todo List Screen'),", "        backgroundColor: Colors.yellow,", "      ),", "      body: ListView.builder(", "        // Ask the list how many items it has, instead of writing 3 by hand.", "        itemCount: taskName.length,", "", "        // Called once for every index: 0, 1, 2, ...", "        itemBuilder: (BuildContext context, int index) {", "          return Container(", "            margin: const EdgeInsets.all(10),", "            padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),", "            decoration: BoxDecoration(", "              borderRadius: BorderRadius.circular(5),", "              color: const Color.fromARGB(255, 83, 173, 246),", "            ),", "            child: Row(", "              children: [", "                // Expanded = \"take all the free space\" so the texts sit on the", "                // left and the checkbox is pushed to the right edge.", "                Expanded(", "                  child: Column(", "                    crossAxisAlignment: CrossAxisAlignment.start,", "                    children: [", "                      Text(", "                        taskName[index],", "                        style: const TextStyle(", "                          fontSize: 20,", "                          fontWeight: FontWeight.bold,", "                        ),", "                      ),", "                      Text(notes[index]),", "                    ],", "                  ),", "                ),", "                IconButton(", "                  onPressed: () {", "                    checkTask(index);", "                  },", "                  icon: Icon(", "                    isChecked[index]", "                        ? Icons.check_box", "                        : Icons.check_box_outline_blank,", "                  ),", "                ),", "              ],", "            ),", "          );", "        },", "      ),", "    );", "  }", "}"], "lines": ["<span class=\"kc\">import<\/span> <span class=\"s\">'<\/span><span class=\"s\">package:material_ui/material_ui.dart<\/span><span class=\"s\">'<\/span>;", "", "<span class=\"c\">// Each task has 3 pieces of information:<\/span>", "<span class=\"c\">//   - task name<\/span>", "<span class=\"c\">//   - task notes<\/span>", "<span class=\"c\">//   - isDone (checked or not)<\/span>", "<span class=\"c\">// We keep them in 3 lists. The same index = the same task.<\/span>", "<span class=\"c\">//   index 0 -&gt; 'Buy Groceries', 'note 1', false<\/span>", "", "<span class=\"k\">class<\/span> <span class=\"t\">TodoScreen<\/span> <span class=\"k\">extends<\/span> <span class=\"t\">StatefulWidget<\/span> {", "  <span class=\"k\">const<\/span> <span class=\"t\">TodoScreen<\/span>({<span class=\"k\">super<\/span>.<span class=\"v\">key<\/span>});", "", "  <span class=\"dec\">@override<\/span>", "  <span class=\"t\">State<\/span><span class=\"o\">&lt;<\/span><span class=\"t\">TodoScreen<\/span><span class=\"o\">&gt;<\/span> <span class=\"f\">createState<\/span>() <span class=\"o\">=<\/span><span class=\"o\">&gt;<\/span> <span class=\"f\">_TodoScreenState<\/span>();", "}", "", "<span class=\"k\">class<\/span> <span class=\"v\">_TodoScreenState<\/span> <span class=\"k\">extends<\/span> <span class=\"t\">State<\/span><span class=\"o\">&lt;<\/span><span class=\"t\">TodoScreen<\/span><span class=\"o\">&gt;<\/span> {", "  <span class=\"t\">List<\/span><span class=\"o\">&lt;<\/span><span class=\"t\">String<\/span><span class=\"o\">&gt;<\/span> <span class=\"v\">taskName<\/span> <span class=\"o\">=<\/span> [<span class=\"s\">'<\/span><span class=\"s\">Buy Groceries<\/span><span class=\"s\">'<\/span>, <span class=\"s\">'<\/span><span class=\"s\">Project Refactor<\/span><span class=\"s\">'<\/span>, <span class=\"s\">'<\/span><span class=\"s\">Gym Session<\/span><span class=\"s\">'<\/span>];", "  <span class=\"t\">List<\/span><span class=\"o\">&lt;<\/span><span class=\"t\">String<\/span><span class=\"o\">&gt;<\/span> <span class=\"v\">notes<\/span> <span class=\"o\">=<\/span> [<span class=\"s\">'<\/span><span class=\"s\">note 1<\/span><span class=\"s\">'<\/span>, <span class=\"s\">'<\/span><span class=\"s\">note 2<\/span><span class=\"s\">'<\/span>, <span class=\"s\">'<\/span><span class=\"s\">note 3<\/span><span class=\"s\">'<\/span>];", "  <span class=\"t\">List<\/span><span class=\"o\">&lt;<\/span><span class=\"t\">bool<\/span><span class=\"o\">&gt;<\/span> <span class=\"v\">isChecked<\/span> <span class=\"o\">=<\/span> [<span class=\"k\">false<\/span>, <span class=\"k\">false<\/span>, <span class=\"k\">false<\/span>];", "", "  <span class=\"c\">// Flips the checkbox of one task, then setState redraws the screen.<\/span>", "  <span class=\"t\">void<\/span> <span class=\"f\">checkTask<\/span>(<span class=\"t\">int<\/span> <span class=\"v\">index<\/span>) {", "    <span class=\"f\">setState<\/span>(() {", "      <span class=\"v\">isChecked<\/span>[<span class=\"v\">index<\/span>] <span class=\"o\">=<\/span> <span class=\"o\">!<\/span><span class=\"v\">isChecked<\/span>[<span class=\"v\">index<\/span>];", "    });", "  }", "", "  <span class=\"dec\">@override<\/span>", "  <span class=\"t\">Widget<\/span> <span class=\"f\">build<\/span>(<span class=\"t\">BuildContext<\/span> <span class=\"v\">context<\/span>) {", "    <span class=\"kc\">return<\/span> <span class=\"t\">Scaffold<\/span>(", "      <span class=\"v\">appBar:<\/span> <span class=\"t\">AppBar<\/span>(", "        <span class=\"v\">title:<\/span> <span class=\"k\">const<\/span> <span class=\"t\">Text<\/span>(<span class=\"s\">'<\/span><span class=\"s\">Todo List Screen<\/span><span class=\"s\">'<\/span>),", "        <span class=\"v\">backgroundColor:<\/span> <span class=\"t\">Colors<\/span>.<span class=\"v\">yellow<\/span>,", "      ),", "      <span class=\"v\">body:<\/span> <span class=\"t\">ListView<\/span>.<span class=\"f\">builder<\/span>(", "        <span class=\"c\">// Ask the list how many items it has, instead of writing 3 by hand.<\/span>", "        <span class=\"v\">itemCount:<\/span> <span class=\"v\">taskName<\/span>.<span class=\"v\">length<\/span>,", "", "        <span class=\"c\">// Called once for every index: 0, 1, 2, ...<\/span>", "        <span class=\"f\">itemBuilder:<\/span> (<span class=\"t\">BuildContext<\/span> <span class=\"v\">context<\/span>, <span class=\"t\">int<\/span> <span class=\"v\">index<\/span>) {", "          <span class=\"kc\">return<\/span> <span class=\"t\">Container<\/span>(", "            <span class=\"v\">margin:<\/span> <span class=\"k\">const<\/span> <span class=\"t\">EdgeInsets<\/span>.<span class=\"f\">all<\/span>(<span class=\"nm\">10<\/span>),", "            <span class=\"v\">padding:<\/span> <span class=\"k\">const<\/span> <span class=\"t\">EdgeInsets<\/span>.<span class=\"f\">symmetric<\/span>(<span class=\"v\">vertical:<\/span> <span class=\"nm\">15<\/span>, <span class=\"v\">horizontal:<\/span> <span class=\"nm\">20<\/span>),", "            <span class=\"v\">decoration:<\/span> <span class=\"t\">BoxDecoration<\/span>(", "              <span class=\"v\">borderRadius:<\/span> <span class=\"t\">BorderRadius<\/span>.<span class=\"f\">circular<\/span>(<span class=\"nm\">5<\/span>),", "              <span class=\"v\">color:<\/span> <span class=\"k\">const<\/span> <span class=\"t\">Color<\/span>.<span class=\"f\">fromARGB<\/span>(<span class=\"nm\">255<\/span>, <span class=\"nm\">83<\/span>, <span class=\"nm\">173<\/span>, <span class=\"nm\">246<\/span>),", "            ),", "            <span class=\"v\">child:<\/span> <span class=\"t\">Row<\/span>(", "              <span class=\"v\">children:<\/span> [", "                <span class=\"c\">// Expanded = \"take all the free space\" so the texts sit on the<\/span>", "                <span class=\"c\">// left and the checkbox is pushed to the right edge.<\/span>", "                <span class=\"t\">Expanded<\/span>(", "                  <span class=\"v\">child:<\/span> <span class=\"t\">Column<\/span>(", "                    <span class=\"v\">crossAxisAlignment:<\/span> <span class=\"t\">CrossAxisAlignment<\/span>.<span class=\"v\">start<\/span>,", "                    <span class=\"v\">children:<\/span> [", "                      <span class=\"t\">Text<\/span>(", "                        <span class=\"v\">taskName<\/span>[<span class=\"v\">index<\/span>],", "                        <span class=\"v\">style:<\/span> <span class=\"k\">const<\/span> <span class=\"t\">TextStyle<\/span>(", "                          <span class=\"v\">fontSize:<\/span> <span class=\"nm\">20<\/span>,", "                          <span class=\"v\">fontWeight:<\/span> <span class=\"t\">FontWeight<\/span>.<span class=\"v\">bold<\/span>,", "                        ),", "                      ),", "                      <span class=\"t\">Text<\/span>(<span class=\"v\">notes<\/span>[<span class=\"v\">index<\/span>]),", "                    ],", "                  ),", "                ),", "                <span class=\"t\">IconButton<\/span>(", "                  <span class=\"f\">onPressed:<\/span> () {", "                    <span class=\"f\">checkTask<\/span>(<span class=\"v\">index<\/span>);", "                  },", "                  <span class=\"v\">icon:<\/span> <span class=\"t\">Icon<\/span>(", "                    <span class=\"v\">isChecked<\/span>[<span class=\"v\">index<\/span>]", "                        <span class=\"o\">?<\/span> <span class=\"t\">Icons<\/span>.<span class=\"v\">check_box<\/span>", "                        <span class=\"o\">:<\/span> <span class=\"t\">Icons<\/span>.<span class=\"v\">check_box_outline_blank<\/span>,", "                  ),", "                ),", "              ],", "            ),", "          );", "        },", "      ),", "    );", "  }", "}"], "imports": [], "pkgs": ["material_ui"], "usedBy": ["main.dart"]}, {"path": "pubspec.yaml", "name": "pubspec.yaml", "yaml": true, "layer": "Config", "role": "Lists the packages the app uses.", "raw": ["name: todo_app", "description: \"Todo app from the Flutter bootcamp.\"", "publish_to: 'none'", "version: 1.0.0+1", "", "environment:", "  sdk: ^3.10.0", "", "dependencies:", "  flutter:", "    sdk: flutter", "", "  # added with: flutter pub add material_ui", "  material_ui: ^1.12.0", "", "dev_dependencies:", "  flutter_test:", "    sdk: flutter", "", "flutter:", "  uses-material-design: true"], "lines": ["<span class=\"v\">name<\/span><span class=\"o\">:<\/span> <span class=\"s\">todo_app<\/span>", "<span class=\"v\">description<\/span><span class=\"o\">:<\/span> <span class=\"s\">\"Todo app from the Flutter bootcamp.\"<\/span>", "<span class=\"v\">publish_to<\/span><span class=\"o\">:<\/span> <span class=\"s\">'none'<\/span>", "<span class=\"v\">version<\/span><span class=\"o\">:<\/span> <span class=\"nm\">1.0.0+1<\/span>", " ", "<span class=\"v\">environment<\/span><span class=\"o\">:<\/span>", "  <span class=\"v\">sdk<\/span><span class=\"o\">:<\/span> <span class=\"nm\">^3.10.0<\/span>", " ", "<span class=\"v\">dependencies<\/span><span class=\"o\">:<\/span>", "  <span class=\"v\">flutter<\/span><span class=\"o\">:<\/span>", "    <span class=\"v\">sdk<\/span><span class=\"o\">:<\/span> <span class=\"s\">flutter<\/span>", " ", "  <span class=\"c\"># added with: flutter pub add material_ui<\/span>", "  <span class=\"v\">material_ui<\/span><span class=\"o\">:<\/span> <span class=\"nm\">^1.12.0<\/span>", " ", "<span class=\"v\">dev_dependencies<\/span><span class=\"o\">:<\/span>", "  <span class=\"v\">flutter_test<\/span><span class=\"o\">:<\/span>", "    <span class=\"v\">sdk<\/span><span class=\"o\">:<\/span> <span class=\"s\">flutter<\/span>", " ", "<span class=\"v\">flutter<\/span><span class=\"o\">:<\/span>", "  <span class=\"v\">uses-material-design<\/span><span class=\"o\">:<\/span> <span class=\"s\">true<\/span>"], "imports": [], "pkgs": [], "usedBy": []}], "tree": [{"t": "dir", "n": "lib", "c": [{"t": "dir", "n": "views", "c": [{"t": "file", "p": "views/home_screen.dart"}, {"t": "file", "p": "views/todo_screen.dart"}]}, {"t": "file", "p": "main.dart"}]}, {"t": "file", "p": "pubspec.yaml"}]}</script><script type="text/plain" id="ide-css">
+:host{display:block;scroll-margin-top:56px}
+.ide *{box-sizing:border-box}
+.ide{--bg:#101A30;--side:#0B1426;--bd:#22304D;--fg:#E4EBF6;--mut:#9d9d9d;--sel:#1E2D4D;
+ width:min(1260px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%);margin:18px 0 8px;background:var(--bg);color:var(--fg);border:1px solid #2A3D63;border-radius:10px;overflow:hidden;
+ box-shadow:0 22px 60px rgba(15,20,30,.28);font:13px/1.4 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;
+ height:clamp(560px,calc(100vh - 100px),860px)}
+.ide button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ide-title{height:34px;flex:none;display:flex;align-items:center;background:#0B1426;border-bottom:1px solid var(--bd);padding:0 14px;position:relative}
+.dots{display:flex;gap:7px;z-index:1}.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.ide-title .t{position:absolute;left:0;right:0;text-align:center;color:var(--mut);font-size:12px;pointer-events:none;padding:0 90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{flex:1;min-height:0;display:flex;position:relative}
+.act{width:48px;flex:none;background:#0B1426;border-right:1px solid var(--bd);padding-top:4px}
+.act button{width:48px;height:46px;display:grid;place-items:center;color:#fff;border-left:2px solid #D9650B}
+.side{width:290px;flex:none;background:#0B1426;border-right:1px solid var(--bd);display:flex;flex-direction:column;min-height:0}
+.sh{height:35px;flex:none;display:flex;align-items:center;padding:0 14px;font-size:11px;letter-spacing:.07em;color:#bbb}
+.rootrow{display:flex;align-items:center;gap:2px;height:24px;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:.03em;background:#101A30;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);flex:none;color:#ddd}
+.chv{flex:none;color:#c5c5c5;transition:transform .12s;width:14px;height:14px}
+.rootrow .chv{transform:rotate(90deg)}
+.tree{overflow:auto;padding:4px 0;flex:none;max-height:62%}
+.tr{position:relative;display:flex;align-items:center;gap:4px;height:24px;padding-right:12px;cursor:pointer;white-space:nowrap;color:#ccc;user-select:none}
+.tr:hover{background:#1B2A48}.tr.on{background:var(--sel);color:#fff}
+.tr.dir.open>.chv{transform:rotate(90deg)}
+.tr .sp{width:14px;flex:none}.tr .ic{width:14px;height:14px;flex:none;margin-right:2px}
+.tr .nm{flex:1;overflow:hidden;text-overflow:ellipsis}
+.tr .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.tr .gd{position:absolute;top:0;bottom:0;width:1px;background:#22304D}
+.grp[hidden]{display:none}
+.loc{flex:1;min-height:0;overflow:auto;border-top:1px solid var(--bd);padding:0 0 12px}
+.loc .sh{position:sticky;top:0;background:#0B1426}
+.loc .path{margin:0 14px 10px;padding:8px 10px;background:#101A30;border:1px solid var(--bd);border-radius:6px;font:12px/1.5 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#E4EBF6;overflow-wrap:break-word}
+.loc .path i{font-style:normal;color:#5D6B88}
+.loc .chip{display:inline-block;margin:0 14px 8px;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;color:#111}
+.loc .role{margin:0 14px 10px;color:#b5b5b5;font-size:12.5px;line-height:1.5}
+.loc h4{margin:12px 14px 4px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#8b8b8b;font-weight:600}
+.loc .lk{display:flex;align-items:center;gap:6px;padding:3px 14px;cursor:pointer;color:#E4EBF6;font-size:12.5px}
+.loc .lk:hover{background:#1B2A48;color:#fff}
+.loc .lk .ic{width:13px;height:13px;flex:none}
+.loc .lk .pp{color:#7f7f7f;font-size:11px;margin-left:auto}
+.loc .none{padding:2px 14px;color:#5D6B88;font-size:12px}
+.loc .pk{display:inline-block;margin:2px 0 0 14px;padding:1px 7px;border:1px solid #2A3D63;border-radius:4px;color:#9d9d9d;font:11px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg)}
+.tabbar{height:35px;flex:none;display:flex;align-items:stretch;background:#0B1426;border-bottom:1px solid var(--bd)}
+.tabs{flex:1;min-width:0;display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tb{display:flex;align-items:center;gap:6px;padding:0 10px 0 12px;border-right:1px solid var(--bd);background:#0B1426;color:#9d9d9d;cursor:pointer;white-space:nowrap;border-top:1px solid transparent;font-size:13px}
+.tb.on{background:var(--bg);color:#fff;border-top-color:#D9650B}
+.tb .ic{width:14px;height:14px}
+.tb .x{width:18px;height:18px;border-radius:4px;display:grid;place-items:center;color:#9d9d9d;font-size:16px;line-height:1;margin-left:2px;opacity:.0}
+.tb.on .x,.tb:hover .x{opacity:1}
+.tb .x:hover{background:#2A3D63;color:#fff}
+.acts{display:flex;align-items:center;gap:6px;padding:0 10px;flex:none}
+.acts button{padding:4px 10px;border-radius:5px;background:#1B2A48;color:#E4EBF6;font-size:12px;font-weight:600}
+.acts button:hover{background:#2A3D63;color:#fff}
+.acts button.pri{background:#D9650B;color:#fff}.acts button.pri:hover{background:#B9540A}
+.acts button.ok{background:#2ea043!important;color:#fff!important}
+.crumbs{height:26px;flex:none;display:flex;align-items:center;padding:0 16px;font-size:12px;color:#a0a0a0;white-space:nowrap;overflow:hidden}
+.crumbs i{font-style:normal;color:#5D6B88;padding:0 5px}.crumbs b{font-weight:400;color:#E4EBF6}
+.ed{flex:1;min-height:0;overflow:auto;font:13.5px/21px "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;padding:6px 0 18px;tab-size:2}
+.ed .inner{min-width:max-content}
+.ed .l{display:flex;min-height:21px}
+.ed .l:hover{background:#16223D}
+.ed .l.cur{background:#1B2A48}
+.ed .n{width:56px;flex:none;text-align:right;padding-right:18px;color:#5D6B88;user-select:none}
+.ed .l.cur .n{color:#E4EBF6}
+.ed .x{white-space:pre;padding-right:40px;color:#E4EBF6}
+.empty{padding:60px 20px;text-align:center;color:#5D6B88}
+.status{height:24px;flex:none;display:flex;justify-content:space-between;align-items:center;background:#0B66C2;color:#fff;font-size:12px;padding:0 12px}
+.status span{margin-right:14px}.status .sr span{margin:0 0 0 14px}
+.sw{display:none}
+.c{color:#8C9BB8;font-style:italic}.s{color:#B9E58A}.nm{color:#FFC27A}.t{color:#7FD4FF}.k{color:#FF9EC4}.kc{color:#FF9EC4}.f{color:#FFD866}.v{color:#E4EBF6}.o{color:#E4EBF6}.dec{color:#C9A8FF}
+.ed::-webkit-scrollbar,.tree::-webkit-scrollbar,.loc::-webkit-scrollbar{width:12px;height:12px}
+.ed::-webkit-scrollbar-thumb,.tree::-webkit-scrollbar-thumb,.loc::-webkit-scrollbar-thumb{background:#2A3D63;border:3px solid transparent;background-clip:content-box;border-radius:8px}
+
+@media (max-width:820px){
+ .ide{height:calc(100vh - 90px);min-height:480px}
+ .act{display:none}
+ .sw{display:inline-block}
+ .side{position:absolute;z-index:6;top:0;bottom:0;left:0;width:min(300px,88%);box-shadow:8px 0 30px rgba(0,0,0,.5);transform:translateX(-102%);transition:transform .18s}
+ .ide.open .side{transform:none}
+ .acts .hm{display:none}
+ .ed{font-size:12.5px}.ed .n{width:42px;padding-right:12px}
+ .ide-title .t{padding:0 50px}
+}
+
+.ed .l.hl{background:#2A3D63}
+.ed .l.hl .n{color:#fff}
+.ed .l.hl.first{box-shadow:inset 0 1px 0 #D9650B}
+.ed .l.flash{animation:fl 1.8s ease-out}
+@keyframes fl{0%{background:#2A3D63}100%{background:transparent}}
+.ed .l.hl.flash{animation:none}
+
+.sh .dl{margin-left:auto;padding:4px 10px;border-radius:5px;background:#D9650B;color:#fff;font-size:11px;font-weight:600;letter-spacing:0;white-space:nowrap}
+.sh .dl:hover{background:#B9540A}
+.sh .dl.ok{background:#2ea043}
+</script><script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// copy buttons
+$$('figure.code:not(.tree)').forEach(f=>{
+  const b=document.createElement('button');b.className='cp';b.type='button';b.textContent='Copy';
+  b.addEventListener('click',()=>{
+    const t=$$('.ln .x',f).map(x=>x.textContent).join('\n');
+    const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)};
+    try{navigator.clipboard.writeText(t).then(done,()=>{})}catch(e){}
+  });f.appendChild(b);
+});
+// tabs
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  $$('.pane').forEach(p=>p.hidden=p.dataset.file!==b.dataset.f);
+}));
+// badge <-> note highlighting
+$$('figure.code').forEach(f=>{
+  const n=f.nextElementSibling; if(!n||!n.classList.contains('notes'))return;
+  const bds=$$('.bd',f), lis=$$('li',n);
+  bds.forEach(bd=>{
+    const li=lis.find(l=>l.querySelector('b').textContent===bd.textContent); if(!li)return;
+    const on=v=>{bd.classList.toggle('on',v);li.classList.toggle('on',v)};
+    bd.addEventListener('mouseenter',()=>on(true));bd.addEventListener('mouseleave',()=>on(false));
+    bd.addEventListener('click',()=>{on(true);li.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>on(false),1600)});
+    li.addEventListener('mouseenter',()=>on(true));li.addEventListener('mouseleave',()=>on(false));
+  });
+});
+// quiz
+const KEY=[1,0,1,0,1];
+const WHY=['Replace swaps the current screen for the new one, so nothing is left underneath and there is no back arrow.','HomeScreen never changes after it is drawn. TodoScreen has checkboxes that change, so it needs a State.','setState is what tells Flutter to run build() again. Without it, memory changes but the screen does not.','itemCount: taskName.length follows the list, and itemBuilder makes one card per index.','Popping the screen throws its State away, and the lists live in that State. The next sessions fix this.'];
+$$('.q').forEach((q,i)=>{
+  const fb=document.createElement('p');fb.className='fb';q.appendChild(fb);
+  $$('li',q).forEach((li,j)=>li.addEventListener('click',()=>{
+    $$('li',q).forEach(x=>x.classList.remove('ok','bad'));
+    if(j===KEY[i]){li.classList.add('ok');fb.className='fb ok';fb.textContent='Correct. '+WHY[i]}
+    else{li.classList.add('bad');fb.className='fb bad';fb.textContent='Not quite, try another one.'}
+  }));
+});
+// flow players
+$$('.flow').forEach(flow=>{
+  const fig=flow.closest('.fig'), steps=$$('.step',flow);
+  const b=document.createElement('button');b.type='button';b.className='play';b.textContent=fig.dataset.play||'Play';
+  fig.insertBefore(b,$('.cap',fig));
+  let t=null;
+  b.addEventListener('click',()=>{
+    clearInterval(t);let i=0;flow.classList.add('playing');
+    const tick=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k===i));i++;if(i>steps.length){clearInterval(t);flow.classList.remove('playing');steps.forEach(s=>s.classList.remove('on'))}};
+    tick();t=setInterval(tick,900);
+  });
+});
+// toc highlight
+const links=$$('.top a'), secs=links.map(a=>$(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+})();
+</script><script>(function(){
+const D=JSON.parse(document.getElementById('ide-data').textContent);
+const host=document.getElementById('ide');
+const sr=host.attachShadow({mode:'open'});
+sr.innerHTML='<style>'+document.getElementById('ide-css').textContent+'</style><div class="ide" id="vw"></div>';
+const root=sr.getElementById('vw');
+const by={};D.files.forEach(f=>by[f.path]=f);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ICON={
+ dart:'<svg class="ic" viewBox="0 0 16 16"><path d="M8 1 15 8 8 15 1 8z" fill="#38b6ff"/><path d="M8 4.6 11.4 8 8 11.4 4.6 8z" fill="#181818"/></svg>',
+ yaml:'<svg class="ic" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5" fill="#a074c4"/></svg>'};
+const CH='<svg class="chv" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+const COL={Model:'#e5c07b',Controller:'#c678dd',View:'#56b6c2',Entry:'#61afef',Config:'#a074c4'};
+const ic=f=>f.yaml?ICON.yaml:ICON.dart;
+const state={tabs:[],active:null,collapsed:new Set(),hl:null};
+
+root.innerHTML=
+'<div class="ide-title"><div class="dots"><i></i><i></i><i></i></div><div class="t" id="t"></div></div>'+
+'<div class="body">'+
+ '<div class="act"><button aria-label="Explorer" title="Explorer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3H7a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h4"/><path d="M9 21h9a2 2 0 0 0 2-2V10"/></svg></button></div>'+
+ '<div class="side"><div class="sh"><span>EXPLORER</span><button class="dl" id="bz" title="Download the whole lib folder as lib.zip">Download all files</button></div><div class="rootrow">'+CH+'<span>'+esc(D.root.toUpperCase())+'</span></div><div class="tree" id="tree"></div><div class="loc" id="loc"></div></div>'+
+ '<div class="main">'+
+  '<div class="tabbar"><div class="tabs" id="tabs"></div><div class="acts"><button class="sw" id="sw">Files</button><button class="hm" id="bd">Download file</button><button class="pri" id="bc">Copy file</button></div></div>'+
+  '<div class="crumbs" id="crumbs"></div><div class="ed" id="ed"></div>'+
+ '</div>'+
+'</div>'+
+'<div class="status"><div class="sr" style="margin-left:0"><span style="margin:0">&#x2387; main</span></div><div class="sr"><span id="st-ln">Ln 1</span><span id="st-n"></span><span>Spaces: 2</span><span>UTF-8</span><span id="st-lang">Dart</span></div></div>';
+
+const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
+
+function gd(d){let s='';for(let i=0;i<d;i++)s+='<i class="gd" style="left:'+(14+i*12)+'px"></i>';return s}
+function treeHtml(nodes,d){
+ return nodes.map(n=>{
+  if(n.t==='dir'){const open=!state.collapsed.has(n.n);
+   return '<div class="tr dir'+(open?' open':'')+'" data-d="'+esc(n.n)+'" style="padding-left:'+(8+d*12)+'px">'+gd(d)+CH+'<span class="nm">'+esc(n.n)+'</span></div><div class="grp"'+(open?'':' hidden')+'>'+treeHtml(n.c,d+1)+'</div>';}
+  const f=by[n.p];
+  return '<div class="tr file'+(state.active===f.path?' on':'')+'" data-p="'+esc(f.path)+'" style="padding-left:'+(8+d*12)+'px">'+gd(d)+'<span class="sp"></span>'+ic(f)+'<span class="nm">'+esc(f.name)+'</span><span class="dot" title="'+f.layer+'" style="background:'+COL[f.layer]+'"></span></div>';
+ }).join('');
+}
+function renderTree(){
+ $('#tree').innerHTML=treeHtml(D.tree,0);
+ $$('#tree .dir').forEach(r=>r.addEventListener('click',()=>{const k=r.dataset.d;state.collapsed.has(k)?state.collapsed.delete(k):state.collapsed.add(k);renderTree()}));
+ $$('#tree .file').forEach(r=>r.addEventListener('click',()=>openFile(r.dataset.p)));
+}
+function link(p){const f=by[p];return '<div class="lk" data-p="'+esc(p)+'">'+ic(f)+'<span>'+esc(f.name)+'</span><span class="pp">'+(p.indexOf('/')>-1?esc(p.slice(0,p.lastIndexOf('/'))):'lib')+'</span></div>'}
+function renderLoc(){
+ const f=by[state.active],l=$('#loc');
+ if(!f){l.innerHTML='';return}
+ const parts=(f.yaml?[D.root,f.name]:[D.root,'lib'].concat(f.path.split('/')));
+ l.innerHTML='<div class="sh">WHERE IS THIS FILE</div>'+
+  '<div class="path">'+parts.map((x,i)=>i===parts.length-1?esc(x):esc(x)+'<i>/</i><wbr>').join('')+'</div>'+
+  '<span class="chip" style="background:'+COL[f.layer]+'">'+(f.layer==='Controller'?'Controller (ViewModel)':f.layer)+'</span>'+
+  '<div class="role">'+esc(f.role)+'</div>'+
+  '<h4>Imports</h4>'+(f.imports.length?f.imports.map(link).join(''):'')+(f.pkgs.length?'<div>'+f.pkgs.map(p=>'<span class="pk">'+esc(p)+'</span>').join(' ')+'</div>':'')+((!f.imports.length&&!f.pkgs.length)?'<div class="none">Nothing from this project.</div>':'')+
+  '<h4>Used by</h4>'+(f.usedBy.length?f.usedBy.map(link).join(''):'<div class="none">'+(f.yaml?'Read by Flutter when it builds the app.':'No other file imports this one.')+'</div>');
+ $$('#loc .lk').forEach(r=>r.addEventListener('click',()=>openFile(r.dataset.p)));
+}
+function renderTabs(){
+ $('#tabs').innerHTML=state.tabs.map(p=>{const f=by[p];return '<div class="tb'+(p===state.active?' on':'')+'" data-p="'+esc(p)+'" title="'+esc(p)+'">'+ic(f)+'<span>'+esc(f.name)+'</span><button class="x" data-c="'+esc(p)+'" aria-label="Close">&times;</button></div>'}).join('');
+ $$('#tabs .tb').forEach(t=>t.addEventListener('click',e=>{if(e.target.closest('.x'))return;openFile(t.dataset.p)}));
+ $$('#tabs .x').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();closeTab(b.dataset.c)}));
+ const on=$('#tabs .tb.on'),tc=$('#tabs'); if(on&&tc)tc.scrollLeft=Math.max(0,on.offsetLeft-tc.clientWidth/2+on.offsetWidth/2);
+}
+function closeTab(p){const i=state.tabs.indexOf(p);state.tabs.splice(i,1);if(state.active===p)state.active=state.tabs[Math.min(i,state.tabs.length-1)]||null;render()}
+function renderEditor(){
+ const ed=$('#ed'),f=by[state.active];
+ if(!f){ed.innerHTML='<div class="empty">No file open.<br>Pick one in the Explorer.</div>';$('#crumbs').innerHTML='';$('#t').textContent=D.root;$('#st-n').textContent='';return}
+ ed.innerHTML='<div class="inner">'+f.lines.map((h,i)=>'<div class="l'+(state.hl&&i+1>=state.hl[0]&&i+1<=state.hl[1]?' hl'+(i+1===state.hl[0]?' first':''):'')+'" data-n="'+(i+1)+'"><span class="n">'+(i+1)+'</span><span class="x">'+(h||' ')+'</span></div>').join('')+'</div>';
+ $$('#ed .l').forEach(l=>l.addEventListener('click',()=>{$$('#ed .l.cur').forEach(x=>x.classList.remove('cur'));l.classList.add('cur');$('#st-ln').textContent='Ln '+l.dataset.n}));
+ $('#crumbs').innerHTML=(f.yaml?[D.root,f.name]:[D.root,'lib'].concat(f.path.split('/'))).map((x,i,a)=>i===a.length-1?'<b>'+esc(x)+'</b>':esc(x)).join('<i>&rsaquo;</i>');
+ $('#t').textContent=f.name+' — '+D.root;
+ $('#st-lang').textContent=f.yaml?'YAML':'Dart';$('#st-ln').textContent='Ln 1';$('#st-n').textContent=f.raw.length+' lines';
+ ed.scrollTop=0;ed.scrollLeft=0;
+}
+function render(){renderTree();renderTabs();renderEditor();renderLoc()}
+function openFile(p,a,b){
+ if(!by[p])return;if(state.tabs.indexOf(p)<0)state.tabs.push(p);
+ state.active=p;state.hl=a?[a,b||a]:null;render();root.classList.remove('open');
+ if(a){const l=root.querySelector('#ed .l[data-n="'+a+'"]'),ed=root.querySelector('#ed');
+  if(l&&ed){ed.scrollTop=Math.max(0,l.offsetTop-ed.clientHeight/3)}}
+}
+
+const CT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function makeZip(entries){
+ const enc=new TextEncoder(),parts=[],central=[];let off=0;
+ const d=new Date(),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+ entries.forEach(e=>{
+  const nm=enc.encode(e.name),crc=crc32(e.data),sz=e.data.length;
+  const lh=new DataView(new ArrayBuffer(30));
+  lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint16(10,tm,true);lh.setUint16(12,dt,true);lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
+  parts.push(lh.buffer,nm,e.data);
+  const ch=new DataView(new ArrayBuffer(46));
+  ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint16(12,tm,true);ch.setUint16(14,dt,true);ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+  central.push(ch.buffer,nm);off+=30+nm.length+sz;
+ });
+ let csz=0;central.forEach(x=>csz+=x.byteLength);
+ const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);end.setUint32(12,csz,true);end.setUint32(16,off,true);
+ return new Blob(parts.concat(central,[end.buffer]),{type:'application/zip'});
+}
+function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function flash(b,txt){const o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent=txt;b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1400)}
+function copy(text,b,msg){
+ const done=()=>flash(b,msg);
+ const fb=()=>{const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,fb);else fb();
+}
+$('#bc').addEventListener('click',e=>{const f=by[state.active];if(f)copy(f.raw.join('\n')+'\n',e.currentTarget,'Copied')});
+$('#bd').addEventListener('click',()=>{const f=by[state.active];if(!f)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([f.raw.join('\n')+'\n'],{type:'text/plain'}));a.download=f.name;document.body.appendChild(a);a.click();a.remove()});
+$('#bz').addEventListener('click',e=>{const enc=new TextEncoder();const en=D.files.filter(f=>!f.yaml).map(f=>({name:'lib/'+f.path,data:enc.encode(f.raw.join('\n')+'\n')}));saveBlob(makeZip(en),'lib.zip');flash(e.currentTarget,'Downloaded')});
+$('#sw').addEventListener('click',()=>root.classList.toggle('open'));
+openFile(D.start);
+host.showLines=function(p,a,b){openFile(p,+a,+b||+a)};
+document.querySelectorAll('[data-sl]').forEach(el=>el.addEventListener('click',()=>{
+ {const r=root.getBoundingClientRect();window.scrollTo({top:Math.max(0,window.scrollY+r.top-64),behavior:'smooth'})}
+ openFile(el.dataset.file,+el.dataset.a,+el.dataset.b||+el.dataset.a);
+}));
+})();
+
+(function(){
+const demo=document.getElementById('pdemo10'); if(!demo) return;
+const sv=(d,s)=>'<svg width="'+(s||24)+'" height="'+(s||24)+'" viewBox="0 0 24 24" fill="currentColor"><path d="'+d+'"/></svg>';
+const IC={
+ check:'M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z',
+ blank:'M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z',
+ back:'M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z',
+ wifi:'M12 21.5 23.6 7C23.1 6.6 18.6 3 12 3S.9 6.6.4 7z',sig:'M2 22h20V2z',
+ bat:'M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const START=[['Buy Groceries','note 1'],['Project Refactor','note 2'],['Gym Session','note 3']];
+const EXTRA=[["Buy man'oushe",'from the furn'],['Call Teta','Sunday'],['Study Dart','loops'],['Water the plants','balcony'],['Pay the internet','before the 5th']];
+let code=START.slice();          // the lists as written in the code
+let mode='push';
+const prog={tick:false,add:false,repl:false,reopen:false};
+const apps={hand:{name:'hand',col:demo.querySelector('[data-app=hand]')},build:{name:'build',col:demo.querySelector('[data-app=build]')}};
+
+function reset(a){a.stack=a.name==='hand'?[{r:'todo',st:{names:code.slice(),checked:code.map(()=>false)}}]:[{r:'home'}];a.ticked=false}
+function sbar(){return '<div class="sb"><span>9:41</span><span class="cam"></span><span class="ri">'+sv(IC.sig,15)+sv(IC.wifi,16)+'<span style="display:inline-block;transform:rotate(90deg)">'+sv(IC.bat,17)+'</span></span></div>'}
+function ab(a,t){return '<div class="sbpad"></div><div class="ab">'+(a.stack.length>1?'<button class="bk" data-back aria-label="Back">'+sv(IC.back)+'</button>':'')+'<span>'+t+'</span></div>'}
+function card(n,no,d,i,plain){return '<div class="card lf"><div class="cl"><span class="tnm">'+esc(n)+'</span><span class="tnt">'+esc(no)+'</span></div>'+(plain?'</div>':'<button class="ib" data-tick="'+i+'" aria-label="Tick">'+sv(d?IC.check:IC.blank)+'</button></div>')}
+function page(a){
+ const top=a.stack[a.stack.length-1];
+ if(top.r==='home')return ab(a,'Home Screen')+'<div class="bd"><div class="t30">Welcome</div><div style="height:20px"></div><button class="eb" data-go>Go to To-Do List</button></div>';
+ const st=top.st;
+ if(a.name==='hand'){
+  // three cards written by hand: taskName[0], [1], [2]
+  for(let i=0;i<3;i++)if(i>=st.names.length)return '<div class="errscr"><b>RangeError (index): Invalid value: Not in inclusive range 0..'+(st.names.length-1)+': '+i+'</b><br><br>The relevant error-causing widget was:<br>TodoScreen<br><br>The card for <code>taskName['+i+']</code> is written by hand, but the list has only '+st.names.length+' item'+(st.names.length===1?'':'s')+'.<br><br><span class="hint">Add a task again, or press Restart app.</span></div>';
+  let c='';for(let i=0;i<3;i++)c+=card(st.names[i][0],st.names[i][1],false,i,true);
+  return ab(a,'Todo List Screen')+'<div class="bd list">'+c+'</div>';
+ }
+ let c='';st.names.forEach((t,i)=>c+=card(t[0],t[1],st.checked[i],i));
+ return ab(a,'Todo List Screen')+'<div class="bd list">'+c+'</div>';
+}
+function render(a,anim,fr){
+ const vp=a.col.querySelector('.vp'),keep=vp.querySelector('.bd.list'),sc=(!anim&&keep)?keep.scrollTop:0;
+ vp.innerHTML=sbar()+'<div class="pg'+(anim?' '+anim:'')+'">'+page(a)+'<div class="nav"><i></i></div></div>';
+ const l=vp.querySelector('.bd.list');if(l)l.scrollTop=(fr==='end')?l.scrollHeight:sc;
+ panel(a,fr);
+}
+function panel(a,fr){
+ const m=a.col.querySelector('.pd-mem'),top=a.stack[a.stack.length-1];
+ if(a.name==='hand'){const st=top.st;m.innerHTML='<div class="h"><span>The app</span><span>one page</span></div><div class="b"><div class="c">// MaterialApp(home: TodoScreen())</div><div class="c">// no Home screen, no routes, no checkboxes</div><div><span class="k">taskName.length</span> = <span class="n">'+st.names.length+'</span> <span class="c">// cards on screen: 3, written by hand</span></div></div>';return}
+ let s='<div class="h"><span>Navigator stack</span><span>top screen is the one you see</span></div><div class="b"><div class="stk">';
+ a.stack.slice().reverse().forEach((r,i)=>s+='<div class="pl'+(i===0?' on':'')+'"><span>'+(r.r==='home'?"'/home'":"'/toDo'")+'</span><span>'+(r.r==='home'?'HomeScreen':'TodoScreen')+'</span></div>');
+ s+='</div>';
+ if(top.r==='todo'){
+  const st=top.st;
+  if(a.name==='hand'){s+='<div class="c" style="margin-top:8px">// MaterialApp(home: TodoScreen()): one page, no routes</div><div><span class="k">taskName.length</span> = <span class="n">'+st.names.length+'</span> <span class="c">// cards on screen: 3, written by hand</span></div>';m.innerHTML=s+'</div>';if(fr)return;return}
+  s+='<div class="c" style="margin-top:8px">// _TodoScreenState</div>';
+  s+='<div><span class="k">taskName.length</span> = <span class="n">'+st.names.length+'</span>'+(a.name==='hand'?' <span class="c">// cards on screen: 3, written by hand</span>':' <span class="c">// itemCount</span>')+'</div>';
+  s+='<div><span class="k">isChecked</span> = ['+st.checked.map((v,i)=>'<span class="row'+(fr==='t'+i?' ch':'')+'" style="display:inline"><span class="y">'+v+'</span></span>').join(', ')+']</div>';
+ }else s+='<div class="c" style="margin-top:8px">// TodoScreen is not open: its lists do not exist right now.</div>';
+ m.innerHTML=s+'</div>';
+ if(fr)setTimeout(()=>m.querySelectorAll('.row.ch').forEach(x=>x.classList.remove('ch')),60);
+}
+function log(a,c,w,cls){const ul=a.col.querySelector('.pd-log'),li=document.createElement('li');if(cls)li.className=cls;li.innerHTML=c+(w?' <span class="w">— '+w+'</span>':'');ul.prepend(li);while(ul.children.length>4)ul.lastChild.remove()}
+function openTodo(a){
+ const r={r:'todo',st:{names:code.slice(),checked:code.map(()=>false)}};
+ if(a.ticked)prog.reopen=true;
+ if(mode==='push'){a.stack.push(r);log(a,"Navigator.pushNamed(context, '/toDo')",'TodoScreen goes on top of Home, so there is a back arrow')}
+ else{a.stack[a.stack.length-1]=r;prog.repl=true;log(a,"Navigator.pushReplacementNamed(context, '/toDo')",'Home is taken off and TodoScreen takes its place: no back arrow','bad')}
+ render(a,'in');check();
+}
+function pop(a,how){
+ if(a.stack.length<2)return;
+ const t=a.stack.pop();const n=t.st?t.st.checked.filter(Boolean).length:0;
+ log(a,how==='btn'?'Navigator.pop(context)':'Back arrow → Navigator.pop','TodoScreen is taken off the stack'+(n?' and its '+n+' tick'+(n>1?'s are':' is')+' thrown away':''),n?'bad':'');
+ render(a,'back');check();
+}
+function tick(a,i){
+ const st=a.stack[a.stack.length-1].st;st.checked[i]=!st.checked[i];a.ticked=true;prog.tick=true;
+ log(a,'checkTask('+i+')','setState → build() runs again, the icon flips');render(a,null,'t'+i);check();
+}
+function editCode(add){
+ const ALL=START.concat(EXTRA);if(add){if(code.length>=ALL.length)return;code.push(ALL[code.length]);prog.add=true}
+ else{if(code.length<=1)return;code.pop()}
+ const last=code[code.length-1];
+ Object.values(apps).forEach(a=>{
+  const top=a.stack[a.stack.length-1];
+  if(top.r==='todo'){top.st.names=code.slice();top.st.checked=code.map((_,i)=>top.st.checked[i]||false)}
+  log(a,add?"taskName.add('"+esc(last[0])+"')":'taskName.removeLast()',a.name==='hand'?(add?'nothing new on screen: there are still exactly 3 cards in the code':(code.length<3?'card '+code.length+' asks for an index that is not in the list':'still 3 cards')):(add?'itemCount is now '+code.length+', the builder makes one more card':'itemCount is now '+code.length),a.name==='hand'?((add||code.length<3)?'bad':''):'good');
+  render(a,null,add&&a.name==='build'?'end':null);
+ });
+ demo.querySelector('.pd-cnt').textContent=code.length;check();
+}
+function check(){
+ const t=demo.querySelector('.pd-try'),set=(n,v)=>t.querySelector('[data-t="'+n+'"]').classList.toggle('done',!!v);
+ set(1,prog.tick);set(2,prog.add);set(3,prog.reopen);
+}
+Object.values(apps).forEach(a=>{
+ reset(a);
+ a.col.querySelector('.vp').addEventListener('click',e=>{
+  if(e.target.closest('[data-go]'))openTodo(a);else if(e.target.closest('[data-back]'))pop(a,'arrow');
+  else if(e.target.closest('[data-pop]'))pop(a,'btn');else{const k=e.target.closest('[data-tick]');if(k)tick(a,+k.dataset.tick)}
+ });
+ a.col.querySelector('[data-restart]').addEventListener('click',()=>{reset(a);a.col.querySelector('.pd-log').innerHTML='';log(a,'App restarted',a.name==='hand'?'<code>home: TodoScreen()</code>, the only page':"initialRoute: '/home'");render(a,'in')});
+ log(a,'App started',a.name==='hand'?'<code>home: TodoScreen()</code>, the only page: no Home screen, no routes, no checkboxes':"initialRoute: '/home'");render(a);
+});
+demo.querySelector('[data-add]').addEventListener('click',()=>editCode(true));
+demo.querySelector('[data-rm]').addEventListener('click',()=>editCode(false));
+demo.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.nav;demo.querySelectorAll('[data-nav]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ demo.querySelector('.pd-sd').innerHTML=mode==='push'?'<code>pushNamed</code> puts the Todo screen <strong>on top of</strong> Home. The back arrow appears by itself and takes you back.':'<code>pushReplacementNamed</code> <strong>swaps</strong> Home for the Todo screen. Nothing is left underneath, so there is no back arrow. Use <strong>Restart app</strong> to get Home back.'}));
+document.querySelectorAll('button.ph[data-ph10]').forEach(b=>b.addEventListener('click',()=>{
+ const y=demo.getBoundingClientRect().top+window.scrollY-64;window.scrollTo({top:y,behavior:'smooth'});
+ const w=b.dataset.ph10;
+ if(w==='todo'||w==='list'){Object.values(apps).forEach(a=>{if(a.stack[a.stack.length-1].r!=='todo'){reset(a);openTodo(a)}})}
+}));
+})();
+
+(function(){
+const sv=(d,s)=>'<svg width="'+(s||24)+'" height="'+(s||24)+'" viewBox="0 0 24 24" fill="currentColor"><path d="'+d+'"/></svg>';
+const IC={check:'M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z',
+ blank:'M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z',
+ back:'M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z',wifi:'M12 21.5 23.6 7C23.1 6.6 18.6 3 12 3S.9 6.6.4 7z',sig:'M2 22h20V2z',
+ bat:'M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sbar='<div class="sb"><span>9:41</span><span class="cam"></span><span class="ri">'+sv(IC.sig,15)+sv(IC.wifi,16)+'<span style="display:inline-block;transform:rotate(90deg)">'+sv(IC.bat,17)+'</span></span></div>';
+const ab=(back,t)=>'<div class="sbpad"></div><div class="ab">'+(back?'<button class="bk" data-back aria-label="Back">'+sv(IC.back)+'</button>':'')+'<span>'+t+'</span></div>';
+const card=(n,no,d,i)=>'<div class="card lf"><div class="cl"><span class="tnm">'+esc(n)+'</span><span class="tnt">'+esc(no)+'</span></div><button class="ib" data-tick="'+i+'" aria-label="Tick">'+sv(d?IC.check:IC.blank)+'</button></div>';
+const frame=(vp,inner,anim)=>{vp.innerHTML=sbar+'<div class="pg'+(anim?' '+anim:'')+'">'+inner+'<div class="nav"><i></i></div></div>'};
+function log(col,c,w,cls){const ul=col.querySelector('.pd-log'),li=document.createElement('li');if(cls)li.className=cls;li.innerHTML=c+(w?' <span class="w">— '+w+'</span>':'');ul.prepend(li);while(ul.children.length>3)ul.lastChild.remove()}
+
+// ---------------- push vs replace
+const nav=document.getElementById('nav10');
+if(nav)nav.querySelectorAll('.pd-col').forEach(col=>{
+ const m=col.dataset.m,vp=col.querySelector('.vp');let stack,checked;
+ const TASKS=[['Buy Groceries','note 1'],['Project Refactor','note 2'],['Gym Session','note 3']];
+ function draw(anim){
+  const top=stack[stack.length-1];
+  if(top==='home')frame(vp,ab(false,'Home Screen')+'<div class="bd"><div class="t30">Welcome</div><div style="height:20px"></div><button class="eb" data-go>Go to To-Do List</button></div>',anim);
+  else frame(vp,ab(stack.length>1,'Todo List Screen')+'<div class="bd list">'+TASKS.map((t,i)=>card(t[0],t[1],checked[i],i)).join('')+'</div>',anim);
+  let s='<div class="h"><span>Navigator stack</span><span>top screen is the one you see</span></div><div class="b"><div class="stk">';
+  stack.slice().reverse().forEach((r,i)=>s+='<div class="pl'+(i===0?' on':'')+'"><span>'+(r==='home'?"'/home'":"'/toDo'")+'</span><span>'+(r==='home'?'HomeScreen':'TodoScreen')+'</span></div>');
+  s+='</div><div class="c" style="margin-top:8px">// '+stack.length+' screen'+(stack.length>1?'s':'')+' on the stack'+(top==='todo'?(stack.length>1?': back arrow shown':': nothing underneath, no back arrow'):'')+'</div></div>';
+  col.querySelector('.pd-mem').innerHTML=s;
+ }
+ function start(){stack=['home'];checked=[false,false,false];col.querySelector('.pd-log').innerHTML='';log(col,'App started',"initialRoute: '/home'");draw('in')}
+ vp.addEventListener('click',e=>{
+  if(e.target.closest('[data-go]')){
+   checked=[false,false,false];
+   if(m==='push'){stack.push('todo');log(col,"pushNamed('/toDo')",'TodoScreen goes on top, Home stays underneath','good')}
+   else{stack[stack.length-1]='todo';log(col,"pushReplacementNamed('/toDo')",'Home is taken off, TodoScreen takes its place','bad')}
+   draw('in');
+  }else if(e.target.closest('[data-back]')){stack.pop();log(col,'Back arrow → Navigator.pop','TodoScreen is taken off, Home shows again');draw('back')}
+  else{const k=e.target.closest('[data-tick]');if(k){checked[+k.dataset.tick]=!checked[+k.dataset.tick];draw()}}
+ });
+ col.querySelector('[data-restart]').addEventListener('click',start);
+ start();
+});
+
+// ---------------- Column vs ListView vs ListView.builder
+const lst=document.getElementById('list10');
+if(lst){
+ const ALL=[['Buy Groceries','milk, bread and eggs'],['Project Refactor','split the code into files'],['Gym Session','6 pm, leg day'],['Study Flutter','read the ListView docs'],['Call Teta','Sunday after lunch'],["Buy man'oushe",'from the furn'],['Pay the internet','before the 5th'],['Water the plants','balcony'],['Clean the room','before Friday'],['Book the dentist','next week'],['Read 10 pages','before bed'],['Charge the laptop','for class']];
+ const HAND=8;let n=8;const checked=ALL.map(()=>false);
+ const cols=[...lst.querySelectorAll('.pd-col')];
+ function draw(scrollEnd){
+  cols.forEach(col=>{
+   const v=col.dataset.v,vp=col.querySelector('.vp'),st=col.querySelector('.pd-st');
+   const old=vp.querySelector('.bd'),sc=old?old.scrollTop:0;
+   const count=v==='lb'?n:HAND;
+   if(count>n){
+    vp.innerHTML=sbar+'<div class="errscr"><b>RangeError (index): Invalid value: Not in inclusive range 0..'+(n-1)+': '+n+'</b><br><br>Card '+(n+1)+' is written by hand as <code>taskName['+n+']</code>, but the list has only '+n+' items.<br><br><span class="hint">Add a task again.</span></div>';
+    st.innerHTML='<b class="bad">Crashes:</b> 8 cards are written by hand, the list has '+n+'.';return;
+   }
+   let cards='';for(let i=0;i<count;i++)cards+=card(ALL[i][0],ALL[i][1],checked[i],i);
+   frame(vp,ab(false,'Todo List Screen')+'<div class="bd '+(v==='col'?'colm':'list')+'">'+cards+'</div>');
+   const bd=vp.querySelector('.bd');
+   if(v==='col'){
+    const over=Math.max(0,Math.round(bd.scrollHeight-bd.clientHeight));
+    if(over>0)bd.insertAdjacentHTML('beforeend','<div class="ovf"><span>BOTTOM OVERFLOWED BY '+over+' PIXELS</span></div>');
+    st.innerHTML=over>0?'<b class="bad">Overflows:</b> no scrolling, the last cards are cut off. Shows '+count+' cards written by hand.':'Fits, but only because there are few cards. It still cannot scroll.';
+   }else{
+    bd.scrollTop=(scrollEnd&&v==='lb')?bd.scrollHeight:sc;
+    st.innerHTML=v==='lv'?'<b class="ok">Scrolls.</b> But it always shows the '+HAND+' cards written by hand'+(n>HAND?': '+(n-HAND)+' new task'+(n-HAND>1?'s are':' is')+' missing.':'.'):'<b class="ok">Scrolls</b> and follows the list: <code>itemCount</code> is '+n+'.';
+   }
+  });
+  lst.querySelector('.pd-cnt').textContent=n;
+ }
+ lst.addEventListener('click',e=>{
+  if(e.target.closest('[data-add]')){if(n<ALL.length){n++;draw(true)}}
+  else if(e.target.closest('[data-rm]')){if(n>1){n--;checked[n]=false;draw()}}
+  else{const k=e.target.closest('[data-tick]');if(k){checked[+k.dataset.tick]=!checked[+k.dataset.tick];draw()}}
+ });
+ draw();
+}
+})();
+</script></body></html>

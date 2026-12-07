@@ -13,7 +13,7 @@ class TodoScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    List<Task> tasks = ref.watch(taskProvider).tasks;
+    List<Task> tasks = ref.watch(taskProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -45,7 +45,7 @@ class TodoScreen extends ConsumerWidget {
                   Column(
                     children: [
                       Text(
-                        tasks[index].taskName,
+                        tasks[index].name,
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
@@ -57,10 +57,10 @@ class TodoScreen extends ConsumerWidget {
                   SizedBox(width: 50),
                   IconButton(
                     onPressed: () {
-                      ref.read(taskProvider).changeStatus(index);
+                      ref.read(taskProvider.notifier).changeStatus(index);
                     },
                     icon: Icon(
-                      tasks[index].status
+                      tasks[index].done
                           ? Icons.check_box
                           : Icons.check_box_outline_blank,
                     ),

@@ -16,6 +16,25 @@ class homeScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            CircleAvatar(
+              radius: 50,
+              backgroundImage: NetworkImage(
+                "https://img.magnific.com/free-photo/little-cat-sitting-grass_1150-17019.jpg",
+              ),
+            ),
+            // Container(
+            //   width: 200,
+            //   height: 200,
+            //   decoration: BoxDecoration(
+            //     shape: BoxShape.circle,
+            //     image: DecorationImage(
+            //       image: NetworkImage(
+            //         "https://img.magnific.com/free-photo/little-cat-sitting-grass_1150-17019.jpg",
+            //       ),
+            //       fit: BoxFit.cover,
+            //     ),
+            //   ),
+            // ),
             Text("Welcome", style: TextStyle(fontSize: 30)),
             // ElevatedButton(onPressed: () {}, child: Text("")),
             SizedBox(height: 20),

@@ -2,14 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:session_1/Controllers/counter_controller.dart';
 
+import '../model/task.dart';
 import 'task_controller.dart';
 
 ProviderContainer appContainer = ProviderContainer();
 
-final taskProvider = ChangeNotifierProvider<TaskController>((ref) {
-  return TaskController();
-});
-
+final taskProvider = NotifierProvider<TaskController, List<Task>>(
+  TaskController.new,
+);
 final counterProvider = ChangeNotifierProvider<CounterController>((ref) {
   return CounterController();
 });

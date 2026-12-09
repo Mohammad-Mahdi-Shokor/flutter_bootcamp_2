@@ -18,7 +18,8 @@ class TodoScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text("Todo List Screen"),
-        backgroundColor: Colors.yellow,
+        backgroundColor: Colors.yellow[200], // UI FIX 2: pale yellow app bar
+        centerTitle: true,
       ),
 
       body: Center(
@@ -32,40 +33,35 @@ class TodoScreen extends ConsumerWidget {
           itemCount: tasks.length,
           itemBuilder: (BuildContext context, int index) {
             return Container(
-              margin: EdgeInsets.all(10),
-              padding: EdgeInsets.symmetric(vertical: 15, horizontal: 20),
+              margin: EdgeInsets.all(12),
               width: double.infinity,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(5),
-                color: const Color.fromARGB(255, 83, 173, 246),
+                borderRadius: BorderRadius.circular(12),
+                color: Colors.blue, // UI FIX 3b: blue task card
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Column(
-                    children: [
-                      Text(
-                        tasks[index].name,
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(tasks[index].notes),
-                    ],
+              // UI FIX 4: ListTile lays out title / notes / icon for us
+              child: ListTile(
+                title: Text(
+                  tasks[index].name,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    // UI FIX 5: finished tasks get a line through them
+                    decoration: tasks[index].done
+                        ? TextDecoration.lineThrough
+                        : null,
                   ),
-                  SizedBox(width: 50),
-                  IconButton(
-                    onPressed: () {
-                      ref.read(taskProvider.notifier).changeStatus(index);
-                    },
-                    icon: Icon(
-                      tasks[index].done
-                          ? Icons.check_box
-                          : Icons.check_box_outline_blank,
-                    ),
+                ),
+                subtitle: Text(tasks[index].notes),
+                trailing: IconButton(
+                  onPressed: () {
+                    ref.read(taskProvider.notifier).changeStatus(index);
+                  },
+                  icon: Icon(
+                    tasks[index].done
+                        ? Icons.check_box
+                        : Icons.check_box_outline_blank,
                   ),
-                ],
+                ),
               ),
             );
           },

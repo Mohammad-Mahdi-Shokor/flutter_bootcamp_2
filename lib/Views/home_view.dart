@@ -49,7 +49,8 @@ class _homeScreenState extends State<homeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text("Home Screen"),
-        backgroundColor: Colors.yellow,
+        backgroundColor: Colors.yellow[200], // UI FIX 2: pale yellow app bar
+        centerTitle: true,
       ),
       body: Center(
         child: Column(
@@ -59,7 +60,15 @@ class _homeScreenState extends State<homeScreen> {
             isLoading
                 ? CircularProgressIndicator()
                 : Container(
-                    decoration: BoxDecoration(color: Colors.lightBlue),
+                    decoration: BoxDecoration(
+                      color: const Color.fromARGB(
+                        255,
+                        143,
+                        240,
+                        193,
+                      ), // UI FIX 3: mint quote box
+                      borderRadius: BorderRadius.circular(16),
+                    ),
                     width: double.infinity,
                     padding: EdgeInsets.all(16),
                     margin: EdgeInsets.all(16),
@@ -67,13 +76,23 @@ class _homeScreenState extends State<homeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         // quote
-                        Text(quote.quote, style: TextStyle(fontSize: 24)),
+                        Text(
+                          quote.quote,
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: 10),
                         //author
-                        Text(quote.author),
+                        Text(
+                          quote.author,
+                          style: TextStyle(fontWeight: FontWeight.w200),
+                        ),
                       ],
                     ),
                   ),
-            SizedBox(height: 200),
+            SizedBox(height: 40), // UI FIX 6: was 200, too much empty space
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -96,7 +115,11 @@ class _homeScreenState extends State<homeScreen> {
                 //     ),
                 //   ),
                 // ),
-                Text("Welcome", style: TextStyle(fontSize: 30)),
+                SizedBox(height: 10),
+                Text(
+                  "Welcome",
+                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+                ), // UI FIX 7: bold + gap under the avatar
                 // ElevatedButton(onPressed: () {}, child: Text("")),
                 SizedBox(height: 20),
 
@@ -113,20 +136,15 @@ class _homeScreenState extends State<homeScreen> {
                     //   MaterialPageRoute(builder: (ctx) => TodoScreen()),
                     // );
                   },
-                  child: Text(
-                    "Go to To-DO List",
-                    style: TextStyle(fontSize: 30),
-                  ),
+                  child: Text("Go to To-DO List"), // UI FIX 8: default size
                 ),
+                SizedBox(height: 10), // UI FIX 8: gap between the buttons
 
                 ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(context, "/counter");
                   },
-                  child: Text(
-                    "Go to Counter Page",
-                    style: TextStyle(fontSize: 30),
-                  ),
+                  child: Text("Go to Counter Page"),
                 ),
               ],
             ),

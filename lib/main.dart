@@ -18,6 +18,8 @@ class MyApp extends StatelessWidget {
     return UncontrolledProviderScope(
       container: appContainer,
       child: MaterialApp(
+        debugShowCheckedModeBanner:
+            false, // UI FIX 1: hide the red DEBUG banner
         home: homeScreen(),
 
         routes: {

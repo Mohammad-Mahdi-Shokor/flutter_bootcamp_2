@@ -14,7 +14,8 @@ class CounterView extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text("Counter Screen"),
-        backgroundColor: Colors.yellow,
+        backgroundColor: Colors.yellow[200], // UI FIX 2: pale yellow app bar
+        centerTitle: true,
       ),
       body: Center(
         child: Column(
@@ -22,10 +23,14 @@ class CounterView extends ConsumerWidget {
           children: [
             Text("Counter:", style: TextStyle(fontSize: 30)),
             SizedBox(height: 20),
-            Text("$counter", style: TextStyle(fontSize: 20)),
+            Text(
+              "$counter",
+              style: TextStyle(fontSize: 50, fontWeight: FontWeight.bold),
+            ), // UI FIX 9: the number is the star, make it big
 
             SizedBox(height: 20),
-            IconButton(
+            IconButton.filled(
+              // UI FIX 10: filled = round coloured button
               onPressed: () {
                 ref.read(counterProvider).addCounter();
               },

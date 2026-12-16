@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:session_1/Views/register_view.dart';
 
 import 'Controllers/app_controller.dart';
 import 'Views/counter_view.dart';
@@ -26,12 +27,13 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         debugShowCheckedModeBanner:
             false, // UI FIX 1: hide the red DEBUG banner
-        home: homeScreen(),
+        home: RegisterView(),
 
         routes: {
           "/home": (ctx) => homeScreen(),
           "/toDo": (ctx) => TodoScreen(),
           "/counter": (ctx) => CounterView(),
+          "/register": (ctx) => RegisterView(),
         },
       ),
     );

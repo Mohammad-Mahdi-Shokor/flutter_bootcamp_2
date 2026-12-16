@@ -7,6 +7,7 @@ class RequestModel {
     url = baseUrl;
     headers.putIfAbsent('Accept', () => 'application/json');
   }
+
   void withContentType() {
     headers.putIfAbsent("Content-Type", () => 'application/json');
   }

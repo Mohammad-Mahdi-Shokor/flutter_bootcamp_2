@@ -17,9 +17,17 @@ class QuoteAPI {
   Future<QuoteModel?> fetchRandomQuote() async {
     final result = await APISModel().get(
       baseUrl: "https://dummyjson.com",
-      path: '/quotes/random',
+      path: "/quotes/random",
     );
-    if (result == null) return null;
+    if (result == null) {
+      return null;
+    }
+
+    // final result = await APISModel().get(
+    //   baseUrl: "https://dummyjson.com",
+    //   path: '/quotes/random',
+    // );
+    // if (result == null) return null;
 
     try {
       final map = jsonDecode(result) as Map<String, dynamic>;

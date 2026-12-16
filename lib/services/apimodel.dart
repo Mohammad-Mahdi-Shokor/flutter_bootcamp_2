@@ -6,16 +6,15 @@ import 'services.dart';
 class APISModel {
   Services? _services;
 
+  APISModel._internal();
+
   static final APISModel _singleton = APISModel._internal();
+  Services setServices() => _services = Services();
 
   factory APISModel() {
     _singleton.setServices();
     return _singleton;
   }
-
-  Services setServices() => _services = Services();
-
-  APISModel._internal();
 
   String? manipulateResponse(http.Response response, {bool withDecode = true}) {
     debugPrint('statusCode: ${response.statusCode}');
@@ -34,7 +33,8 @@ class APISModel {
   }
 
   Future<String?> get({required String baseUrl, required String path}) async {
-    final response = await _services!.get(baseUrl: baseUrl, path: path);
+    final response = await _services!.get(host: baseUrl, path: path);
+
     if (response == null) return null;
 
     return manipulateResponse(response);

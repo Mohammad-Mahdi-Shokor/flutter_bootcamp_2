@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+
 import 'request.dart';
 
 class Services {
@@ -8,14 +9,19 @@ class Services {
   factory Services() => _singleton;
 
   Services._internal();
+
   Future<http.Response?> get({
-    required String baseUrl,
+    required String host,
     required String path,
   }) async {
-    final request = RequestModel(baseUrl: baseUrl);
-    request.url = "${request.url}$path";
+    String Url = "$host$path";
+    final request = RequestModel(baseUrl: Url);
+
+    // request.url = "${request.url}$path";
+
     try {
       final url = Uri.parse(request.url);
+
       return await http // forgot to add return in session
           .get(url, headers: request.headers)
           .timeout(Duration(seconds: 15));

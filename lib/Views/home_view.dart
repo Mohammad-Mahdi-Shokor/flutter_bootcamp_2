@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:session_1/model/quote.dart';
+import 'package:session_1/services/quoteapi.dart';
 
 import 'todo_view.dart';
 
@@ -21,15 +22,9 @@ class _homeScreenState extends State<homeScreen> {
     setState(() {
       isLoading = true;
     });
-    final url = Uri.parse("https://dummyjson.com/quotes/random");
-    final response = await http.get(url);
-
-    if (response.statusCode == 200) {
-      Map<String, dynamic> map =
-          jsonDecode(response.body) as Map<String, dynamic>;
-
-      quote = QuoteModel.fromMapToQuote(map);
-    }
+    quote =
+        await QuoteAPI().fetchRandomQuote() ??
+        QuoteModel(quote: "", author: "unknown");
 
     setState(() {
       isLoading = false;

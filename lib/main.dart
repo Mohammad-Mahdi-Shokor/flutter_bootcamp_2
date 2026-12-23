@@ -5,6 +5,7 @@ import 'package:session_1/Views/register_view.dart';
 import 'Controllers/app_controller.dart';
 import 'Views/counter_view.dart';
 import 'Views/home_view.dart';
+import 'Views/login_view.dart';
 import 'Views/todo_view.dart';
 
 import 'package:firebase_core/firebase_core.dart';
@@ -34,6 +35,7 @@ class MyApp extends StatelessWidget {
           "/toDo": (ctx) => TodoScreen(),
           "/counter": (ctx) => CounterView(),
           "/register": (ctx) => RegisterView(),
+          "/login": (ctx) => LoginView(),
         },
       ),
     );

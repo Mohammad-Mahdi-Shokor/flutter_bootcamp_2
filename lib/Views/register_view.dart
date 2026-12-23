@@ -66,7 +66,21 @@ class _RegisterViewState extends State<RegisterView> {
               ),
             ),
           ),
-          SizedBox(height: 20),
+          SizedBox(height: 7),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text("Already have an account?"),
+              TextButton(
+                onPressed: () {
+                  Navigator.pushReplacementNamed(context, "/login");
+                },
+                child: Text("Login"),
+              ),
+            ],
+          ),
+
+          SizedBox(height: 10),
           OutlinedButton(
             onPressed: () {
               register();

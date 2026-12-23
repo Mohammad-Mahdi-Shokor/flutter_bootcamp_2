@@ -2,8 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:session_1/Controllers/app_controller.dart';
 
-import 'todo_view.dart';
-
 class CounterView extends ConsumerWidget {
   const CounterView({super.key});
 

@@ -1,20 +1,17 @@
-import 'dart:convert';
-
-import 'package:http/http.dart' as http;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:session_1/Controllers/app_controller.dart';
 import 'package:session_1/model/quote.dart';
 import 'package:session_1/services/quoteapi.dart';
 
-import 'todo_view.dart';
-
-class homeScreen extends StatefulWidget {
+class homeScreen extends ConsumerStatefulWidget {
   const homeScreen({super.key});
 
   @override
-  State<homeScreen> createState() => _homeScreenState();
+  ConsumerState<ConsumerStatefulWidget> createState() => _homeScreenState();
 }
 
-class _homeScreenState extends State<homeScreen> {
+class _homeScreenState extends ConsumerState<homeScreen> {
   QuoteModel quote = QuoteModel(quote: "man jadda wajad", author: "random guy");
   bool isLoading = false;
 
@@ -41,11 +38,22 @@ class _homeScreenState extends State<homeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final account = ref.read(userProvider);
+    String name = account.user?.name ?? "User";
     return Scaffold(
       appBar: AppBar(
         title: Text("Home Screen"),
         backgroundColor: Colors.yellow[200], // UI FIX 2: pale yellow app bar
         centerTitle: true,
+        leading: IconButton(
+          onPressed: () {
+            account.signOut();
+            if (mounted && !account.isUserSignedIn) {
+              Navigator.pushReplacementNamed(context, "/login");
+            }
+          },
+          icon: Icon(Icons.logout_outlined, color: Colors.red, size: 30),
+        ),
       ),
       body: Center(
         child: Column(
@@ -112,7 +120,7 @@ class _homeScreenState extends State<homeScreen> {
                 // ),
                 SizedBox(height: 10),
                 Text(
-                  "Welcome",
+                  "Welcome, $name",
                   style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
                 ), // UI FIX 7: bold + gap under the avatar
                 // ElevatedButton(onPressed: () {}, child: Text("")),

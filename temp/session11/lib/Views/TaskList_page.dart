@@ -15,18 +15,16 @@
 // task list) is unchanged from session 9.
 // ===========================================================================
 
-import 'dart:convert'; // NEW: gives us jsonDecode() to turn JSON text into a Map
+// NEW: gives us jsonDecode() to turn JSON text into a Map
 
 import 'package:flutter/material.dart'; //NEW: the model from quote.dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:http/http.dart' as http; // NEW: the http package does the GET
+// NEW: the http package does the GET
 
 import '../Controllers/app_controllers.dart';
 import '../models/quote.dart';
 import '../models/task.dart';
 import '../services/quoteapi.dart';
-import '../utils/custom_colors.dart';
-import '../utils/custom_text_size.dart';
 import '../widgets/quoteWidget.dart';
 import '../widgets/tasktile.dart';
 

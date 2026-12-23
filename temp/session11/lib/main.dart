@@ -29,7 +29,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'Controllers/app_controllers.dart';
 import 'Views/TaskList_page.dart';
 import 'Views/home_page.dart';
-import 'models/quote.dart'; // NEW this session: the quote model (see quote.dart)
+
+// NEW this session: the quote model (see quote.dart)
 
 void main() {
   runApp(const MyApp());

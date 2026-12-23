@@ -1,24 +1,38 @@
 // import 'package:flutter/material.dart' hide Scaffold, AppBar;
-import 'package:flutter/widgets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:session_1/Controllers/app_controller.dart';
 
-class RegisterView extends StatefulWidget {
+class RegisterView extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  State<RegisterView> createState() => _RegisterViewState();
+  ConsumerState<RegisterView> createState() => _RegisterViewState();
 }
 
-class _RegisterViewState extends State<RegisterView> {
+class _RegisterViewState extends ConsumerState<RegisterView> {
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
-  void register() {
-    String name = nameController.text.trim();
+  Future<void> register() async {
+    // var mySnackbar = SnackBar(
+    //   content: Text("This is a test snackbar"),
+    //   duration: Duration(seconds: 10),
+    // );
 
-    debugPrint("Name is : $name");
+    // ScaffoldMessenger.of(context).showSnackBar(mySnackbar);
+    String name = nameController.text.trim();
+    String email = emailController.text.trim();
+    String password = passwordController.text;
+
+    final account = ref.read(userProvider);
+    account.register(context, name, email, password);
+
+    if (mounted && account.isUserSignedIn) {
+      Navigator.pushReplacementNamed(context, "/home");
+    }
   }
 
   @override
